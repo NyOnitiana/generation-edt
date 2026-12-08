@@ -1,26 +1,34 @@
+
 package mg.generation_edt.model;
 
 public class Salle {
 
-    private int idSalle;
+    private Long id;
     private String nom;
     private int capacite;
-    private String statut;
+    private TypeSalle type;
+    private boolean disponible;
 
-    public Salle(int idSalle, String nom, int capacite, String statut) {
-        this.idSalle = idSalle;
+    public Salle(Long id, String nom, int capacite,
+                 TypeSalle type, boolean disponible) {
+
+        this.id = id;
         this.nom = nom;
         this.capacite = capacite;
-        this.statut = statut;
+        this.type = type;
+        this.disponible = disponible;
     }
 
+    public Long getId() {
+        return id;
+    }
 
-       public int getIdSalle() {
-        return idSalle;
+    public int getIdSalle() {
+        return id == null ? 0 : id.intValue();
     }
 
     public void setIdSalle(int idSalle) {
-        this.idSalle = idSalle;
+        this.id = (long) idSalle;
     }
 
     public String getNom() {
@@ -39,11 +47,29 @@ public class Salle {
         this.capacite = capacite;
     }
 
+    public TypeSalle getType() {
+        return type;
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
     public String getStatut() {
-        return statut;
+        return disponible ? "DISPONIBLE" : "INDISPONIBLE";
     }
 
     public void setStatut(String statut) {
-        this.statut = statut;
+        if (statut == null) {
+            throw new IllegalArgumentException("Statut obligatoire");
+        }
+
+        if ("DISPONIBLE".equalsIgnoreCase(statut)) {
+            this.disponible = true;
+        } else if ("INDISPONIBLE".equalsIgnoreCase(statut)) {
+            this.disponible = false;
+        } else {
+            throw new IllegalArgumentException("Statut invalide : " + statut);
+        }
     }
 }
