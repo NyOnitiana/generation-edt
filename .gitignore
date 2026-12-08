@@ -14,4 +14,7 @@ target/
 # OS
 .DS_Store
 
+# Fichiers indesirables
+*.log
+*.md
 src/test
