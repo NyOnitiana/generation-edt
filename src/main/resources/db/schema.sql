@@ -1,3 +1,4 @@
+
 CREATE DATABASE IF NOT EXISTS gestion_edt
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
@@ -55,7 +56,7 @@ CREATE TABLE SALLE (
     id_salle INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL UNIQUE,
     capacite INT NOT NULL,
-    statut ENUM ('DISPONIBLE', 'INDISPONIBLE')  NOT NULL DEFAULT 'DISPONIBLE',
+    statut ENUM ('DISPONIBLE', 'INDISPONIBLE') NOT NULL DEFAULT 'DISPONIBLE',
 
     CHECK (capacite > 0)
 );
@@ -104,13 +105,14 @@ CREATE TABLE CLASSE_MATIERE (
 
     FOREIGN KEY(id_classe)
         REFERENCES CLASSE(id_classe)
-        ON UPDATE CASCADE 
+        ON UPDATE CASCADE
         ON DELETE CASCADE,
-    
+
     FOREIGN KEY(id_matiere)
         REFERENCES MATIERE(id_matiere)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
+
     CHECK (duree_seance_minutes > 0),
     CHECK (heure_par_semaine > 0),
     CHECK (nb_seances_max_semaines > 0)
@@ -118,7 +120,6 @@ CREATE TABLE CLASSE_MATIERE (
 
 -- EMPLOIS DU TEMPS
 CREATE TABLE EMPLOI_DU_TEMPS (
-
     id_edt INT AUTO_INCREMENT PRIMARY KEY,
     id_classe INT NOT NULL,
     annee_scolaire VARCHAR(9) NOT NULL,
@@ -146,20 +147,20 @@ CREATE TABLE SEANCE (
     id_creneau INT NOT NULL,
 
     statut_prof ENUM('A_PROPOSER', 'ACCEPTEE', 'REFUSEE') NOT NULL DEFAULT 'A_PROPOSER',
-    
-    --Verifier que la classe appartient a cet EDT
+
+    -- Verifier que la classe appartient a cet EDT
     FOREIGN KEY (id_edt, id_classe)
         REFERENCES EMPLOI_DU_TEMPS(id_edt, id_classe)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
 
-    --Verifier que la matiere appartient a la classe
+    -- Verifier que la matiere appartient a la classe
     FOREIGN KEY (id_classe, id_matiere)
         REFERENCES CLASSE_MATIERE(id_classe, id_matiere)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
 
-    --Verifier que le professeur enseigne cette matiere
+    -- Verifier que le professeur enseigne cette matiere
     FOREIGN KEY (id_prof, id_matiere)
         REFERENCES PROF_MATIERE(id_prof, id_matiere)
         ON UPDATE CASCADE
@@ -169,7 +170,7 @@ CREATE TABLE SEANCE (
         REFERENCES SALLE(id_salle)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
-    
+
     FOREIGN KEY (id_creneau)
         REFERENCES CRENEAU(id_creneau)
         ON UPDATE CASCADE
