@@ -27,7 +27,7 @@ public class DatabaseConfig
         String port = getValue("DB_PORT");
         String database = getValue("DB_NAME");
 
-        return "jdbc:mariadb://" + host + ":" + port + "/" + database;
+        return "jdbc:mariadb://" + host + ":" + port + "/" + database + "?sslMode=disable";
     }
 
     //Recuperation des infprmations de l'utilisateurs mariadb
