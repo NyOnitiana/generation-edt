@@ -14,7 +14,7 @@ public class DatabaseConfig
 
         if(value == null || value.isBlank())
         {
-            throw new IllegalStateException("Variable" + key + "absente");
+            throw new IllegalStateException("Variable " + key + " absente");
         }
 
         return value;
