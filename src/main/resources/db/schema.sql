@@ -118,12 +118,29 @@ CREATE TABLE CLASSE_MATIERE (
     CHECK (nb_seances_max_semaines > 0)
 );
 
+-- SEMESTRE
+CREATE TABLE SEMESTRE (
+    id_semestre INT AUTO_INCREMENT PRIMARY KEY,
+    nom ENUM('pair', 'impair') NOT NULL,
+    date_debut DATE NOT NULL,
+    date_fin DATE NOT NULL,
+
+    CHECK (date_debut < date_fin)
+);
+
+-- JOURS FERIES
+CREATE TABLE JOUR_FERIE (
+    id_jour_ferie INT AUTO_INCREMENT PRIMARY KEY,
+    date_ferie DATE NOT NULL UNIQUE,
+    nom VARCHAR(150) not NULL
+);
+
 -- EMPLOIS DU TEMPS
 CREATE TABLE EMPLOI_DU_TEMPS (
     id_edt INT AUTO_INCREMENT PRIMARY KEY,
     id_classe INT NOT NULL,
+    id_semestre INT NOT NULL,
     annee_scolaire VARCHAR(9) NOT NULL,
-    semestre ENUM('pair', 'impair') NOT NULL,
     date_generation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     statut ENUM('BROUILLON', 'GENERE', 'PROPOSE', 'VALIDE') NOT NULL DEFAULT 'BROUILLON',
 
@@ -131,8 +148,12 @@ CREATE TABLE EMPLOI_DU_TEMPS (
         REFERENCES CLASSE(id_classe)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
+    FOREIGN KEY (id_semestre)
+        REFERENCES SEMESTRE(id_semestre)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
 
-    UNIQUE (id_classe, annee_scolaire, semestre),
+    UNIQUE (id_classe, annee_scolaire, id_semestre),
     UNIQUE (id_edt, id_classe)
 );
 
