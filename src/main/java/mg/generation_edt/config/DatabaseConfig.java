@@ -6,7 +6,6 @@ public class DatabaseConfig
 {
     //Chargement du fichier .env
     private static final Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
-
     //Recuperation d'une variable dans .env
     private static String getValue(String key)
     {

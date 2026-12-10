@@ -37,6 +37,24 @@ public class MatiereImpl implements IMatiere
         this.setNb_seance_par_semaine();
     }
 
+    public MatiereImpl(String nom, int credit, String niveau, String classe) throws MatiereException
+    {
+        this.setNom(nom);
+        this.setCredit(credit);
+        this.setNiveau(niveau);
+        this.setClasse(classe);
+    }
+
+    public void setHeure_par_semaine(float heure)
+    {
+        this.heure_par_semaine = heure;
+    }
+
+    public void setNb_seance_par_semaine(int nb)
+    {
+        this.nb_seance_par_semaine = nb;
+    }
+
     @Override
     public void setId(int id)
     {
@@ -84,6 +102,25 @@ public class MatiereImpl implements IMatiere
             throw new MatiereException("semestre invalide");
         }
 
+        // Barème : fréquence selon le crédit
+        float heureParSemaine;
+        if (credit >= 1 && credit <= 3)
+        {
+            heureParSemaine = 2f;
+        }
+        else if (credit >= 4 && credit <= 6)
+        {
+            heureParSemaine = 4f;
+        }
+        else if (credit >= 7 && credit <= 9)
+        {
+            heureParSemaine = 6f;
+        }
+        else
+        {
+            throw new MatiereException("credit invalide");
+        }
+
         try (Connection connection = DBConnection.getConnection())
         {
             LocalDate debut;
@@ -123,7 +160,9 @@ public class MatiereImpl implements IMatiere
             for (LocalDate courant = debut; !courant.isAfter(fin); courant = courant.plusDays(1))
             {
                 DayOfWeek jour = courant.getDayOfWeek();
-                if (jour == DayOfWeek.SATURDAY || jour == DayOfWeek.SUNDAY || feries.contains(courant))
+                if (jour == DayOfWeek.SATURDAY
+                        || jour == DayOfWeek.SUNDAY
+                        || feries.contains(courant))
                 {
                     continue;
                 }
@@ -135,41 +174,55 @@ public class MatiereImpl implements IMatiere
                 throw new MatiereException("periode sans jour enseignable");
             }
 
-            this.heure_par_semaine = Math.round((credit * HEURES_PAR_CREDIT) / (jours / 5f) * 100f) / 100f;
+            float semainesDispo = jours / 5f;
+            float volume = credit * HEURES_PAR_CREDIT;
+            float semainesNecessaires = volume / heureParSemaine;
+
+            // doit finir avant (ou à) la fin du semestre
+            if (semainesNecessaires > semainesDispo)
+            {
+                heureParSemaine = volume / semainesDispo;
+                if (heureParSemaine > 12f)
+                {
+                    throw new MatiereException("impossible de terminer avant la fin du semestre");
+                }
+            }
+
+            this.heure_par_semaine = Math.round(heureParSemaine * 100f) / 100f;
         }
         catch (SQLException exception)
         {
-            throw new MatiereException("lecture du semestre impossible");
+            throw new MatiereException("lecture du semestre impossible : " + exception.getMessage());
         }
     }
 
     @Override
-	public void setNb_seance_par_semaine() throws MatiereException
-	{
-		if (heure_par_semaine <= 0)
-		{
-			throw new MatiereException("heure par semaine invalide");
-		}
+    public void setNb_seance_par_semaine() throws MatiereException
+    {
+        if (heure_par_semaine <= 0)
+        {
+            throw new MatiereException("heure par semaine invalide");
+        }
 
-		int nb = (int) Math.ceil(heure_par_semaine / 4f);
-		if (nb < 1)
-		{
-			nb = 1;
-		}
-		if (nb > 3)
-		{
-			throw new MatiereException("charge horaire trop elevee pour 3 seances");
-		}
+        int nb = (int) Math.ceil(heure_par_semaine / 4f);
+        if (nb < 1)
+        {
+            nb = 1;
+        }
+        if (nb > 3)
+        {
+            throw new MatiereException("charge horaire trop elevee pour 3 seances");
+        }
 
-		float heureParSeance = heure_par_semaine / nb;
-		if (heureParSeance < 1 || heureParSeance > 4)
-		{
-			throw new MatiereException("heure par seance hors limites");
-		}
+        float heureParSeance = heure_par_semaine / nb;
+        if (heureParSeance < 1 || heureParSeance > 4)
+        {
+            throw new MatiereException("heure par seance hors limites");
+        }
 
-		this.nb_seance_par_semaine = nb;
-		this.heure_par_seance = heureParSeance;
-	}
+        this.nb_seance_par_semaine = nb;
+        this.heure_par_seance = heureParSeance;
+    }
 
     @Override
     public int getId()
@@ -211,5 +264,11 @@ public class MatiereImpl implements IMatiere
     public int getNb_seance_par_semaine()
     {
         return nb_seance_par_semaine;
+    }
+
+    @Override
+    public int getDuree_seance_minutes()
+    {
+        return Math.round(heure_par_seance * 60);
     }
 }

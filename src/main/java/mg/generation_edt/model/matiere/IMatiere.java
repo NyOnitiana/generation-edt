@@ -19,4 +19,5 @@ public interface IMatiere
     String getClasse();
     float getHeure_par_semaine();
     int getNb_seance_par_semaine();
+    int getDuree_seance_minutes();
 }

@@ -26,30 +26,43 @@ public class MatiereDAOImpl implements IMatiereDAO
     {
         String sqlMatiere = "INSERT INTO MATIERE (nom, credit) VALUES (?, ?)";
         String sqlLien = "INSERT INTO CLASSE_MATIERE "
-                + "(id_classe, id_matiere, heure_par_semaine, nb_seances_max_semaines) "
-                + "VALUES (?, ?, ?, ?)";
+        + "(id_classe, id_matiere, duree_seance_minutes, heure_par_semaine, nb_seances_max_semaines) "
+        + "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection connection = DBConnection.getConnection())
         {
             connection.setAutoCommit(false);
             try
             {
+                int idMatiere;
                 try (PreparedStatement statement = connection.prepareStatement(sqlMatiere, Statement.RETURN_GENERATED_KEYS))
                 {
                     statement.setString(1, matiere.getNom());
                     statement.setInt(2, matiere.getCredit());
                     statement.executeUpdate();
+
+                    try (ResultSet keys = statement.getGeneratedKeys())
+                    {
+                        if (!keys.next())
+                        {
+                            throw new SQLException("Impossible de recuperer l'identifiant de la matiere");
+                        }
+                        idMatiere = keys.getInt(1);
+                    }
                 }
 
                 int idClasse = trouverIdClasse(connection, matiere.getClasse(), matiere.getNiveau());
 
                 try (PreparedStatement statement = connection.prepareStatement(sqlLien))
                 {
+                   
                     statement.setInt(1, idClasse);
                     statement.setInt(2, idMatiere);
-                    statement.setFloat(3, matiere.getHeure_par_semaine());
-                    statement.setInt(4, matiere.getNb_seance_par_semaine());
+                    statement.setInt(3, matiere.getDuree_seance_minutes());
+                    statement.setFloat(4, matiere.getHeure_par_semaine());
+                    statement.setInt(5, matiere.getNb_seance_par_semaine());
                     statement.executeUpdate();
+                    
                 }
 
                 connection.commit();
@@ -61,7 +74,6 @@ public class MatiereDAOImpl implements IMatiereDAO
                 throw exception;
             }
         }
-        return false;
     }
 
     @Override
@@ -110,8 +122,6 @@ public class MatiereDAOImpl implements IMatiereDAO
                 {
                     return false;
                 }
-                boolean resultat = matiereModifiee && lienModifie;
-                return matiereModifiee && lienModifie;
             }
             catch (SQLException exception)
             {
