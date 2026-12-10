@@ -15,15 +15,14 @@ public class EtudiantDAOImpl implements IEtudiantDAO
     @Override
     public Optional<Etudiant> findDetailsById(String idEtudiant) throws SQLException
     {
+        // Le modèle attend l'identifiant numérique de classe, pas son nom.
         String sql = "SELECT "
                 + "e.id_etudiant, "
                 + "e.nom, "
                 + "e.prenom, "
                 + "e.email, "
-                + "c.nom AS classe "
+                + "e.id_classe "
                 + "FROM ETUDIANT e "
-                + "INNER JOIN CLASSE c "
-                + "ON e.id_classe = c.id_classe "
                 + "WHERE e.id_etudiant = ?";
 
         try (Connection connection = DBConnection.getConnection();
@@ -42,7 +41,7 @@ public class EtudiantDAOImpl implements IEtudiantDAO
                     etudiant.setNom(resultSet.getString("nom"));
                     etudiant.setPrenom(resultSet.getString("prenom"));
                     etudiant.setEmail(resultSet.getString("email"));
-                    etudiant.setIdClasse(Integer.parseInt(resultSet.getString("classe")));
+                    etudiant.setIdClasse(resultSet.getInt("id_classe"));
 
                     return Optional.of(etudiant);
                 }

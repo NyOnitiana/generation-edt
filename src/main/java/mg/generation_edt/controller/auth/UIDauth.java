@@ -2,6 +2,7 @@ package mg.generation_edt.controller.auth;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Optional;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -10,17 +11,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.generation_edt.dao.AuthentificationDAO;
-
+import mg.generation_edt.controller.auth.UIDidentify;
+import mg.generation_edt.model.Etudiant;
+import mg.generation_edt.model.IProfesseur;
 @WebServlet("/UIDauth")
 public class UIDauth extends HttpServlet {
-
-    private AuthentificationDAO authDAO;
-
-    @Override
-    public void init() throws ServletException {
-        authDAO = new AuthentificationDAO();
-    }
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -42,8 +37,10 @@ public class UIDauth extends HttpServlet {
         uid = uid.trim();
 
         try {
+            Optional<IProfesseur> prof;
+            prof = UIDidentify.existeProf(uid);
             //Verify Student
-            if(authDAO.existeEtudiant(uid)) {
+            if(UIDidentify.existeEtudiant(uid)) {
                 
                 HttpSession session = request.getSession();
 
@@ -53,24 +50,25 @@ public class UIDauth extends HttpServlet {
                 request.getRequestDispatcher("/WEB-INF/views/etu/etu.jsp").forward(request, response);
             }
             //Verify professor
-            else if(authDAO.existeProf(uid)) {
+            else if(!prof.isEmpty()) {
 
                 HttpSession session = request.getSession();
-
+                session.setAttribute("BDpass", prof.get().getPassword());
                 session.setAttribute("pendingIdentifiant", uid);
                 session.setAttribute("pendingRole", "PROF");
 
-                request.getRequestDispatcher("/WEB-INF/views/auth/MDPauth.jsp").forward(request, response);
+                request.getRequestDispatcher("/WEB-INF/views/common/MDPauth.jsp").forward(request, response);
             }
             //Verify admin
-            else if(authDAO.existeAdmin(uid)) {
+            else if(UIDidentify.existeAdmin(uid)) {
 
                 HttpSession session = request.getSession();
 
                 session.setAttribute("pendingIdentifiant", uid);
                 session.setAttribute("pendingRole", "ADMIN");
 
-                request.getRequestDispatcher("/WEB-INF/views/auth/MDPauth.jsp").forward(request, response);                
+                request.getRequestDispatcher(
+                        "/WEB-INF/views/common/MDPauth.jsp").forward(request, response);
             }
             //No match
             else
@@ -79,7 +77,7 @@ public class UIDauth extends HttpServlet {
                 doGet(request, response);
             }
         } catch(SQLException e) {
-            getServletContext().log("Erreur lors de la recherche de l'utilisateur");
+            getServletContext().log("Erreur lors de la recherche de l'utilisateur", e);
 
             request.setAttribute("erreur", "Une erreur est survenue. Veuillez reessayer.");
             doGet(request, response);

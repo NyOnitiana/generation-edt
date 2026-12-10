@@ -2,27 +2,22 @@ package mg.generation_edt.config;
 
 import io.github.cdimascio.dotenv.Dotenv;
 
-public class DatabaseConfig
-{
-    //Chargement du fichier .env
+public class DatabaseConfig {
+    // Chargement du fichier .env
     private static final Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
 
-    //Recuperation d'une variable dans .env
-    private static String getValue(String key)
-    {
+    // Recuperation d'une variable dans .env
+    private static String getValue(String key) {
         String value = dotenv.get(key);
-
-        if(value == null || value.isBlank())
-        {
-            throw new IllegalStateException("Variable" + key + "absente");
+        if (value == null || value.isBlank()) {
+            value = System.getenv(key);
         }
 
         return value;
     }
 
-    //Construction de l'URL pour le connecteur jdbc
-    public static String getDatabaseUrl()
-    {
+    // Construction de l'URL pour le connecteur jdbc
+    public static String getDatabaseUrl() {
         String host = getValue("DB_HOST");
         String port = getValue("DB_PORT");
         String database = getValue("DB_NAME");
@@ -30,14 +25,12 @@ public class DatabaseConfig
         return "jdbc:mariadb://" + host + ":" + port + "/" + database + "?sslMode=disable&allowPublicKeyRetrieval=true";
     }
 
-    //Recuperation des infprmations de l'utilisateurs mariadb
-    public static String getUsername()
-    {
+    // Recuperation des infprmations de l'utilisateurs mariadb
+    public static String getUsername() {
         return getValue("DB_USER");
     }
 
-    public static String getPassword()
-    {
+    public static String getPassword() {
         return getValue("DB_PASSWORD");
     }
 }

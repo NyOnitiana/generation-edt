@@ -6,6 +6,7 @@ public class Professeur {
     private Long id;
     private String nom;
     private String prenom;
+    private String password;
 
     public Professeur(Long id, String nom, String prenom) {
         this.id = id;
@@ -27,5 +28,13 @@ public class Professeur {
 
     public String getNomComplet() {
         return prenom + " " + nom;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String Password) {
+        this.password = Password;
     }
 }

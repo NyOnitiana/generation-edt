@@ -1,9 +1,9 @@
-<%@ page contentType="text/html;charset=UTF-8" langage="java" pageEncoding="UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
 
     <% String role=(String) session.getAttribute("pendingRole"); String identifiant=(String)
-        session.getAttribute("pendingIdentifiant"); if(role==null || identifiant==null (!"PROF".equals(role) &&
+        session.getAttribute("pendingIdentifiant"); if(role==null || identifiant==null || (!"PROF".equals(role) &&
         !"ADMIN".equals(role))) { response.sendRedirect(request.getContextPath() + "/UIDauth" ); return; } String
-        bienvenue="PROF" .equals(role) ? "Bienvenue Professeur !" : "Bienvenue Administateur !" ; %>
+        bienvenue="PROF" .equals(role) ? "Bienvenue Professeur !" : "Bienvenue Administrateur !" ; %>
 
         <!DOCTYPE html>
 
