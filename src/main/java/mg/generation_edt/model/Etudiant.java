@@ -55,6 +55,11 @@ public class Etudiant
         return(email);
     }
 
+    public void setEmail(String email)
+    {
+        this.email = email;
+    }
+
     public Integer getIdClasse() 
     {
         return(idClasse);
