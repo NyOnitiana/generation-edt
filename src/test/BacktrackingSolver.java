@@ -5,6 +5,8 @@ import mg.generation_edt.model.Creneau;
 import mg.generation_edt.model.JourSemaine;
 import mg.generation_edt.model.Salle;
 import mg.generation_edt.model.Seance;
+import java.util.IdentityHashMap;
+import java.util.Set;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -44,6 +46,137 @@ public class BacktrackingSolver {
                 new ArrayList<>(groupes.values());
 
         return programmerMatiere(0, matieres, salles, seances);
+    }
+    
+    public boolean resoudreAvecSeancesFixes(
+            List<Seance> seancesAReprogrammer,
+            List<Seance> seancesFixes,
+            List<Salle> salles) {
+
+        if (seancesAReprogrammer == null
+                || seancesFixes == null
+                || salles == null) {
+
+            throw new IllegalArgumentException(
+                    "Les listes sont obligatoires");
+        }
+
+        if (seancesAReprogrammer.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Aucune séance à reprogrammer");
+        }
+
+        if (salles.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Aucune salle disponible");
+        }
+
+        // Vérifier les séances fixes
+        for (Seance seance : seancesFixes) {
+
+            if (seance == null
+                    || seance.getCreneau() == null
+                    || seance.getSalle() == null) {
+
+                throw new IllegalArgumentException(
+                        "Une séance fixe possède un placement invalide");
+            }
+        }
+
+        // Vérifier que les listes ne contiennent pas
+        // les mêmes objets Seance
+        Set<Seance> seancesVerifiees =
+                Collections.newSetFromMap(new IdentityHashMap<>());
+
+        for (Seance seance : seancesFixes) {
+
+            if (!seancesVerifiees.add(seance)) {
+                throw new IllegalArgumentException(
+                        "Séance fixe présente plusieurs fois");
+            }
+        }
+
+        for (Seance seance : seancesAReprogrammer) {
+
+            if (seance == null || !seancesVerifiees.add(seance)) {
+                throw new IllegalArgumentException(
+                        "Séance à reprogrammer invalide ou dupliquée");
+            }
+        }
+
+        // 1. Sauvegarder les anciens placements
+        Map<Seance, Placement> anciensPlacements =
+                new IdentityHashMap<>();
+
+        for (Seance seance : seancesAReprogrammer) {
+
+            anciensPlacements.put(
+                    seance,
+                    new Placement(
+                            seance.getCreneau(),
+                            seance.getSalle()
+                    )
+            );
+        }
+
+        boolean solutionTrouvee = false;
+
+        try {
+
+            // 2. Déprogrammer uniquement les séances concernées
+            for (Seance seance : seancesAReprogrammer) {
+                seance.deprogrammer();
+            }
+
+            // 3. Construire la liste de toutes les séances
+            List<Seance> toutesLesSeances = new ArrayList<>();
+
+            toutesLesSeances.addAll(seancesFixes);
+            toutesLesSeances.addAll(seancesAReprogrammer);
+
+            // 4. Regrouper uniquement les séances à déplacer
+            Map<Long, List<Seance>> groupes =
+                    regrouperParMatiere(seancesAReprogrammer);
+
+            List<List<Seance>> matieres =
+                    new ArrayList<>(groupes.values());
+
+            // 5. Lancer le backtracking
+            solutionTrouvee = programmerMatiere(
+                    0,
+                    matieres,
+                    salles,
+                    toutesLesSeances
+            );
+
+            return solutionTrouvee;
+
+        } finally {
+
+            // 6. Si aucune solution n'est trouvée,
+            // restaurer les anciens placements
+            if (!solutionTrouvee) {
+
+                for (Map.Entry<Seance, Placement> entree
+                        : anciensPlacements.entrySet()) {
+
+                    Seance seance = entree.getKey();
+                    Placement ancien = entree.getValue();
+
+                    if (ancien.creneau != null
+                            && ancien.salle != null) {
+
+                        seance.programmer(
+                                ancien.creneau,
+                                ancien.salle
+                        );
+
+                    } else {
+                        seance.deprogrammer();
+                    }
+                }
+            }
+        }
     }
 
     private Map<Long, List<Seance>> regrouperParMatiere(
