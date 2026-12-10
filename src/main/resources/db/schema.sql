@@ -7,14 +7,14 @@ USE gestion_edt;
 
 -- ADMINISTRATEUR
 CREATE TABLE ADMIN (
-    id_admin INT AUTO_INCREMENT PRIMARY KEY,
+    id_admin VARCHAR(50) PRIMARY KEY,
     identifiant VARCHAR(100) NOT NULL UNIQUE,
     mot_de_passe_hash VARCHAR(255) NOT NULL
 );
 
 -- PROFESSEURS
 CREATE TABLE PROF (
-    id_prof INT AUTO_INCREMENT PRIMARY KEY,
+    id_prof VARCHAR(50) PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
@@ -77,7 +77,7 @@ CREATE TABLE CRENEAU (
 
 -- ASSOCIATION PROF - MATIERE
 CREATE TABLE PROF_MATIERE (
-    id_prof INT NOT NULL,
+    id_prof VARCHAR(50) NOT NULL,
     id_matiere INT NOT NULL,
 
     PRIMARY KEY (id_prof, id_matiere),
@@ -132,7 +132,7 @@ CREATE TABLE SEMESTRE (
 CREATE TABLE JOUR_FERIE (
     id_jour_ferie INT AUTO_INCREMENT PRIMARY KEY,
     date_ferie DATE NOT NULL UNIQUE,
-    nom VARCHAR(150) not NULL
+    nom VARCHAR(150) NOT NULL
 );
 
 -- EMPLOIS DU TEMPS
@@ -163,7 +163,7 @@ CREATE TABLE SEANCE (
     id_edt INT NOT NULL,
     id_classe INT NOT NULL,
     id_matiere INT NOT NULL,
-    id_prof INT NOT NULL,
+    id_prof VARCHAR(50) NOT NULL,
     id_salle INT NOT NULL,
     id_creneau INT NOT NULL,
 
