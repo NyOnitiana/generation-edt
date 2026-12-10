@@ -1,4 +1,4 @@
-package mg.generation_edt.model;
+package mg.generation_edt.model.matiere;
 
 import mg.generation_edt.exception.MatiereException;
 

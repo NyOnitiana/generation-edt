@@ -9,8 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import mg.generation_edt.exception.MatiereException;
-import mg.generation_edt.model.IMatiere;
-import mg.generation_edt.model.MatiereImpl;
+import mg.generation_edt.model.matiere.*;
 import mg.generation_edt.util.DBConnection;
 
 public class MatiereDAOImpl implements IMatiereDAO

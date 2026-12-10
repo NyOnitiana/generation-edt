@@ -4,7 +4,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import mg.generation_edt.exception.MatiereException;
-import mg.generation_edt.model.IMatiere;
+import mg.generation_edt.model.matiere.*;
 
 public interface IMatiereDAO
 {

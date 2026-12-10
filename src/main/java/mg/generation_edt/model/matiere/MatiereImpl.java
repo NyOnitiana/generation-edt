@@ -1,4 +1,4 @@
-package mg.generation_edt.model;
+package mg.generation_edt.model.matiere;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -24,6 +24,7 @@ public class MatiereImpl implements IMatiere
     private String classe;
     private float heure_par_semaine;
     private int nb_seance_par_semaine;
+    private float heure_par_seance;
 
     public MatiereImpl(String nom, int credit, String niveau, String classe, String semestre)
             throws MatiereException
