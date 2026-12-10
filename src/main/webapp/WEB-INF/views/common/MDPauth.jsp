@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" langage="java" %>
+<%@ page contentType="text/html;charset=UTF-8" langage="java" pageEncoding="UTF-8" %>
 
     <% String role=(String) session.getAttribute("pendingRole"); String identifiant=(String)
         session.getAttribute("pendingIdentifiant"); if(role==null || identifiant==null (!"PROF".equals(role) &&

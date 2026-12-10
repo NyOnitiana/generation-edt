@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8 langage=java" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <!DOCTYPE html>
     <html lang="fr">
 
@@ -9,24 +9,19 @@
 
     <body>
         <h2>Connexion</h2>
-        <%-- Affichage des erreurs--%>
+        <%-- Affichage des erreurs --%>
             <% if (request.getAttribute("erreur") !=null) { %>
                 <p style="color:red;">
-                    <% request.getAttribute("erreur") %>
+                    <%= request.getAttribute("erreur") %>
                 </p>
-            <% } %>
-            <form action = "${pageContext.request.contextPath}/UIDauth" method="post">
+                <% } %>
+                    <form action="${pageContext.request.contextPath}/UIDauth" method="post">
 
-                <label for "uid">Votre UID:</label>
-                <input type="text"
-                        id="uid"
-                        name="uid"
-                        placeholder="Entrez votre uid"
-                        required
-                >
+                        <label for="uid">Votre UID:</label>
+                        <input type="text" id="uid" name="uid" placeholder="Entrez votre uid" required>
 
-                <button type="submit">Continuer</button>
-            </form>
+                        <button type="submit">Continuer</button>
+                    </form>
     </body>
 
     </html>
