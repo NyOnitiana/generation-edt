@@ -1,0 +1,28 @@
+USE gestion_edt;
+
+-- Modification  du type id_admin en varchar
+ALTER TABLE ADMIN MODIFY COLUMN id_admin VARCHAR(50) NOT NULL;
+
+-- Suppression temporaire des cles etrangeres
+ALTER TABLE PROF_MATIERE DROP FOREIGN KEY PROF_MATIERE_ibfk_1;
+ALTER TABLE SEANCE DROP FOREIGN KEY SEANCE_ibfk_3;
+
+-- modification du type id_prof
+ALTER TABLE PROF MODIFY COLUMN id_prof VARCHAR(50) NOT NULL;
+ALTER TABLE PROF_MATIERE MODIFY COLUMN id_prof VARCHAR(50) NOT NULL;
+ALTER TABLE SEANCE MODIFY COLUMN id_prof VARCHAR(50) NOT NULL;
+
+-- Retablissement des cles etrangeres
+ALTER TABLE PROF_MATIERE 
+ADD CONSTRAINT fk_prof_matiere_prof
+FOREIGN KEY (id_prof)
+REFERENCES PROF(id_prof)
+ON DELETE CASCADE
+ON UPDATE CASCADE;
+
+ALTER TABLE SEANCE
+ADD CONSTRAINT fk_seance_prof_matiere
+FOREIGN KEY (id_prof, id_matiere)
+REFERENCES PROF_MATIERE(id_prof, id_matiere)
+ON DELETE RESTRICT
+ON UPDATE CASCADE;
