@@ -1,10 +1,10 @@
-
 package mg.generation_edt.model;
 
 import java.time.LocalTime;
 
 public class Creneau {
 
+    private Long id;
     private JourSemaine jour;
     private LocalTime heureDebut;
     private LocalTime heureFin;
@@ -21,6 +21,14 @@ public class Creneau {
         this.jour = jour;
         this.heureDebut = heureDebut;
         this.heureFin = heureFin;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public JourSemaine getJour() {

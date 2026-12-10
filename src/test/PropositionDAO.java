@@ -16,7 +16,9 @@ public class PropositionDAO {
     // Récupérer les propositions d'un professeur
     public List<Proposition> RecuperationProposition(Long idProf)
             throws SQLException {
-
+	if (idProf == null || idProf <= 0) {
+    		throw new IllegalArgumentException( "Identifiant du professeur invalide.");
+	}
         List<Proposition> propositions = new ArrayList<>();
 
         String sql = """
