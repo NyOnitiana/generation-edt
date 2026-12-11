@@ -5,6 +5,7 @@
 <%@ page import="java.util.Comparator" %>
 <%@ page import="mg.generation_edt.model.Seance" %>
 <%@ page import="mg.generation_edt.model.JourSemaine" %>
+<%@ page import="mg.generation_edt.model.EmploiDuTemps" %>
 
 <%!
     private String echapper(String valeur) {
@@ -19,14 +20,13 @@
     }
 %>
 
-<%
-    List<Seance> seances =
-            (List<Seance>) request.getAttribute("seances");
+<% List<EmploiDuTemps> emploisDuTemps =
+    (List<EmploiDuTemps>) request.getAttribute("emploisDuTemps");
 
-    boolean generationEffectuee =
-            seances != null && !seances.isEmpty();
+        boolean generationEffectuee =
+        emploisDuTemps != null && !emploisDuTemps.isEmpty();
 
-    String message = (String) request.getAttribute("message");
+        String message = (String) request.getAttribute("message");
 %>
 
 <!DOCTYPE html>
@@ -65,10 +65,14 @@
 
     <% } %>
 
-    <% if (generationEffectuee) { %>
+    <% if (generationEffectuee) { 
+        for (EmploiDuTemps emploi : emploisDuTemps) { 
+            List<Seance> seances = emploi.getSeances();
+    %>
 
         <h3>
-            Emploi du temps du groupe L1
+            Emploi du temps de
+            <%= echapper(emploi.getClasse().getNom()) %>
         </h3>
 
         <p>
@@ -140,7 +144,10 @@
 
         </table>
 
-    <% } else { %>
+    <% 
+        } 
+        } else { 
+    %>
 
         <p>
             Aucun emploi du temps généré pour le moment.

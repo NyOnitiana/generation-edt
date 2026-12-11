@@ -99,8 +99,8 @@ public class ValidateurContraintes {
     }
 
     private boolean memeRessource(
-            Long id1,
-            Long id2,
+            Object id1,
+            Object id2,
             Object objet1,
             Object objet2) {
 
