@@ -43,8 +43,8 @@ public class ValidateurContraintes {
             // 2. Une même matière ne doit pas être répétée
             // le même jour pour le même groupe
             boolean memeClasse = memeRessource(
-                    nouvelleSeance.getClasse().getIdClasse(),
-                    existante.getClasse().getIdClasse(),
+                    nouvelleSeance.getClasse().getIdClasse().longValue(),
+                    existante.getClasse().getIdClasse().longValue(),
                     nouvelleSeance.getClasse(),
                     existante.getClasse());
 
