@@ -9,6 +9,8 @@ public class AffectationEnseignement {
     private String niveau;
     private int nombreSeancesParSemaine;
     private int dureeSeanceMinutes;
+    private float heureParSemaine;
+    private int nombreSeancesMaxParSemaine;
 
     public AffectationEnseignement(
             Long id,
@@ -35,6 +37,9 @@ public class AffectationEnseignement {
         this.niveau = niveau;
         this.nombreSeancesParSemaine = nombreSeancesParSemaine;
         this.dureeSeanceMinutes = dureeSeanceMinutes;
+
+        this.heureParSemaine = nombreSeancesParSemaine * dureeSeanceMinutes / 60f;
+        this.nombreSeancesMaxParSemaine = nombreSeancesParSemaine;
     }
 
     public Long getId() {
@@ -59,5 +64,21 @@ public class AffectationEnseignement {
 
     public int getDureeSeanceMinutes() {
         return dureeSeanceMinutes;
+    }
+
+    public float getHeureParSemaine() {
+        return heureParSemaine;
+    }
+
+    public void setHeureParSemaine(float heureParSemaine) {
+        this.heureParSemaine = heureParSemaine;
+    }
+
+    public int getNombreSeancesMaxParSemaine() {
+        return nombreSeancesMaxParSemaine;
+    }
+
+    public void setNombreSeancesMaxParSemaine(int nombreSeancesMaxParSemaine) {
+        this.nombreSeancesMaxParSemaine = nombreSeancesMaxParSemaine;
     }
 }
