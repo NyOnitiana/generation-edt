@@ -1,19 +1,22 @@
 
 package mg.generation_edt.model;
+import mg.generation_edt.model.matiere.*;;;
 
 public class AffectationEnseignement {
 
     private Long id;
-    private Professeur professeur;
-    private Matiere matiere;
+    private IProfesseur professeur;
+    private IMatiere matiere;
     private String niveau;
     private int nombreSeancesParSemaine;
     private int dureeSeanceMinutes;
+    private float heureParSemaine;
+    private int nombreSeancesMaxParSemaine;
 
     public AffectationEnseignement(
             Long id,
-            Professeur professeur,
-            Matiere matiere,
+            IProfesseur professeur,
+            IMatiere matiere,
             String niveau,
             int nombreSeancesParSemaine,
             int dureeSeanceMinutes) {
@@ -35,17 +38,20 @@ public class AffectationEnseignement {
         this.niveau = niveau;
         this.nombreSeancesParSemaine = nombreSeancesParSemaine;
         this.dureeSeanceMinutes = dureeSeanceMinutes;
+
+        this.heureParSemaine = nombreSeancesParSemaine * dureeSeanceMinutes / 60f;
+        this.nombreSeancesMaxParSemaine = nombreSeancesParSemaine;
     }
 
     public Long getId() {
         return id;
     }
 
-    public Professeur getProfesseur() {
+    public IProfesseur getProfesseur() {
         return professeur;
     }
 
-    public Matiere getMatiere() {
+    public IMatiere getMatiere() {
         return matiere;
     }
 
@@ -59,5 +65,21 @@ public class AffectationEnseignement {
 
     public int getDureeSeanceMinutes() {
         return dureeSeanceMinutes;
+    }
+
+    public float getHeureParSemaine() {
+        return heureParSemaine;
+    }
+
+    public void setHeureParSemaine(float heureParSemaine) {
+        this.heureParSemaine = heureParSemaine;
+    }
+
+    public int getNombreSeancesMaxParSemaine() {
+        return nombreSeancesMaxParSemaine;
+    }
+
+    public void setNombreSeancesMaxParSemaine(int nombreSeancesMaxParSemaine) {
+        this.nombreSeancesMaxParSemaine = nombreSeancesMaxParSemaine;
     }
 }

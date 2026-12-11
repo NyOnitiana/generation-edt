@@ -4,6 +4,8 @@ package mg.generation_edt.service;
 import mg.generation_edt.model.Creneau;
 import mg.generation_edt.model.Salle;
 import mg.generation_edt.model.Seance;
+import java.util.Objects;
+import mg.generation_edt.model.matiere.*;
 
 import java.util.List;
 
@@ -26,8 +28,7 @@ public class ValidateurContraintes {
 
         // 1. Vérifier la disponibilité et la capacité de la salle
         if (!nouvelleSalle.isDisponible()
-                || nouvelleSalle.getCapacite()
-                < nouvelleSeance.getGroupe().getEffectif()) {
+                || nouvelleSalle.getCapacite() < nouvelleSeance.getClasse().getEffectif()) {
 
             return false;
         }
@@ -42,25 +43,21 @@ public class ValidateurContraintes {
 
             // 2. Une même matière ne doit pas être répétée
             // le même jour pour le même groupe
-            boolean memeGroupe = memeRessource(
-                    nouvelleSeance.getGroupe().getId(),
-                    existante.getGroupe().getId(),
-                    nouvelleSeance.getGroupe(),
-                    existante.getGroupe()
-            );
+            boolean memeClasse = memeRessource(
+                    nouvelleSeance.getClasse().getIdClasse().longValue(),
+                    existante.getClasse().getIdClasse().longValue(),
+                    nouvelleSeance.getClasse(),
+                    existante.getClasse());
 
             boolean memeMatiere = memeRessource(
-                    nouvelleSeance.getMatiere().getId(),
-                    existante.getMatiere().getId(),
+                    Long.valueOf(nouvelleSeance.getMatiere().getId()),
+                    Long.valueOf(existante.getMatiere().getId()),
                     nouvelleSeance.getMatiere(),
-                    existante.getMatiere()
-            );
+                    existante.getMatiere());
 
-            boolean memeJour =
-                    nouveauCreneau.getJour()
-                            == existante.getCreneau().getJour();
+            boolean memeJour = nouveauCreneau.getJour() == existante.getCreneau().getJour();
 
-            if (memeGroupe && memeMatiere && memeJour) {
+            if (memeClasse && memeMatiere && memeJour) {
                 return false;
             }
 
@@ -73,17 +70,17 @@ public class ValidateurContraintes {
             // 4. Un professeur ne peut pas enseigner
             // deux séances simultanément
             if (memeRessource(
-                    nouvelleSeance.getProfesseur().getId(),
-                    existante.getProfesseur().getId(),
+                    Long.parseLong(nouvelleSeance.getProfesseur().getId()),
+                    Long.parseLong(existante.getProfesseur().getId()),
                     nouvelleSeance.getProfesseur(),
                     existante.getProfesseur())) {
 
                 return false;
             }
 
-            // 5. Un groupe ne peut pas suivre
+            // 5. Un classe ne peut pas suivre
             // deux séances simultanément
-            if (memeGroupe) {
+            if (memeClasse) {
                 return false;
             }
 
@@ -103,8 +100,8 @@ public class ValidateurContraintes {
     }
 
     private boolean memeRessource(
-            Long id1,
-            Long id2,
+            Object id1,
+            Object id2,
             Object objet1,
             Object objet2) {
 
@@ -114,6 +111,6 @@ public class ValidateurContraintes {
 
         return id1 != null
                 && id2 != null
-                && id1.equals(id2);
+                && Objects.equals(id1, id2);
     }
 }

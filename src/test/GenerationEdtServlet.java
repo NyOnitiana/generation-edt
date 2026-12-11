@@ -1,5 +1,9 @@
-
 package mg.generation_edt.controller.admin;
+
+import java.io.IOException;
+import java.time.LocalTime;
+import java.util.List;
+import java.util.Map;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -7,21 +11,20 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import mg.generation_edt.model.*;
+import mg.generation_edt.model.AffectationEnseignement;
+import mg.generation_edt.model.Classe;
+import mg.generation_edt.model.Creneau;
+import mg.generation_edt.model.EmploiDuTemps;
+import mg.generation_edt.model.JourSemaine;
+import mg.generation_edt.model.Salle;
 import mg.generation_edt.service.GenerationEdtService;
-
-import java.io.IOException;
-import java.util.List;
+import mg.generation_edt.model.matiere.*;
+import mg.generation_edt.model.*;
 
 @WebServlet("/admin/generation-edt")
 public class GenerationEdtServlet extends HttpServlet {
 
-    private GenerationEdtService generationService;
-
-    @Override
-    public void init() throws ServletException {
-        generationService = new GenerationEdtService();
-    }
+    private final GenerationEdtService generationService = new GenerationEdtService();
 
     @Override
     protected void doGet(
@@ -29,9 +32,7 @@ public class GenerationEdtServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        request.getRequestDispatcher(
-                "/WEB-INF/views/admin/generation_edt.jsp"
-        ).forward(request, response);
+        afficher(request, response);
     }
 
     @Override
@@ -40,96 +41,53 @@ public class GenerationEdtServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        try {
-            // 1. Création des données temporaires de simulation
+        Classe classe1 = new Classe(1, "L1MIT", "L1", 30);
+        Classe classe2 = new Classe(2, "L2MIT", "L2", 25);
 
-            Professeur p1 =
-                    new Professeur(1L, "Rakoto", "Jean");
+        Professeur professeur1 = new Professeur(1L, "Rakoto", "Jean");
+        Professeur professeur2 = new Professeur(2L, "Rabe", "Marie");
 
-            Professeur p2 =
-                    new Professeur(2L, "Rabe", "Marie");
+        IMatiere matiere1 = new Matiere(1L, "Algorithmique", 120, 2);
+        IMatiere matiere2 = new Matiere(2L, "Programmation", 120, 2);
 
-            Professeur p3 =
-                    new Professeur(3L, "Andry", "Paul");
+        Map<Integer, List<AffectationEnseignement>> affectationsParClasse = Map.of(
+                1, List.of(new AffectationEnseignement(
+                        1L, professeur1, matiere1, "L1", 2, 120)),
+                2, List.of(new AffectationEnseignement(
+                        2L, professeur2, matiere2, "L2", 2, 120)));
 
-            Matiere m1 =
-                    new Matiere(1L, "Algorithmique", 120, 2);
+        List<Creneau> creneaux = List.of(
+                new Creneau(
+                        1L, JourSemaine.LUNDI,
+                        LocalTime.of(8, 0), LocalTime.of(10, 0)),
+                new Creneau(
+                        2L, JourSemaine.MARDI,
+                        LocalTime.of(10, 0), LocalTime.of(12, 0)));
 
-            Matiere m2 =
-                    new Matiere(2L, "Mathematiques", 90, 2);
+        List<Salle> salles = List.of(
+                new Salle(1L, "A101", 40, true));
 
-            Matiere m3 =
-                    new Matiere(3L, "Programmation C", 120, 2);
+        List<EmploiDuTemps> emploisDuTemps = generationService.genererPourClasses(
+                List.of(classe1, classe2),
+                affectationsParClasse,
+                "2026-2027",
+                "impair",
+                creneaux,
+                salles);
 
-            Groupe groupe =
-                    new Groupe(1L, "L1", 35);
+        request.setAttribute("emploisDuTemps", emploisDuTemps);
+        request.setAttribute("message", "Génération terminée.");
 
-            List<AffectationEnseignement> affectations = List.of(
-                    new AffectationEnseignement(
-                            1L, p1, m1, "L1", 2, 120),
+        afficher(request, response);
+    }
 
-                    new AffectationEnseignement(
-                            2L, p2, m2, "L1", 2, 90),
-
-                    new AffectationEnseignement(
-                            3L, p3, m3, "L1", 2, 120)
-            );
-
-            List<Salle> salles = List.of(
-                    new Salle(1L, "A101", 40, true),
-
-                    new Salle(2L, "A102", 30, true),
-
-                    new Salle(3L, "B201", 50, true),
-
-                    new Salle(4L, "LAB01", 25, true),
-
-                    new Salle(5L, "LAB02", 30, true),
-
-                    new Salle(6L, "AMP01", 100, true)
-            );
-
-            // 2. Lancer la génération
-
-            List<Seance> seances =
-                    generationService.genererEtRetourner(
-                            affectations,
-                            groupe,
-                            salles
-                    );
-
-            // 3. Transmettre le résultat à la JSP
-
-            if (seances.isEmpty()) {
-                request.setAttribute(
-                        "message",
-                        "Aucune solution valide trouvée."
-                );
-            } else {
-                request.setAttribute(
-                        "message",
-                        "Emploi du temps généré avec succès."
-                );
-
-                request.setAttribute("seances", seances);
-                request.setAttribute("groupe", groupe);
-            }
-
-        } catch (Exception e) {
-
-            getServletContext().log(
-                    "Erreur pendant la génération de l'emploi du temps",
-                    e
-            );
-
-            request.setAttribute(
-                    "message",
-                    "Une erreur est survenue pendant la génération."
-            );
-        }
+    private void afficher(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
 
         request.getRequestDispatcher(
-                "/WEB-INF/views/admin/generation_edt.jsp"
-        ).forward(request, response);
+                "/WEB-INF/views/admin/generation_edt.jsp")
+                .forward(request, response);
     }
 }

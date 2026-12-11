@@ -6,14 +6,14 @@ import java.util.List;
 public class EmploiDuTemps {
 
     private Long id;
-    private Groupe groupe;
+    private Classe classe;
     private String anneeScolaire;
     private String semestre;
     private List<Seance> seances;
 
-    public EmploiDuTemps(Long id, Groupe groupe, String anneeScolaire, String semestre) {
+    public EmploiDuTemps(Long id, Classe classe, String anneeScolaire, String semestre) {
         this.id = id;
-        this.groupe = groupe;
+        this.classe = classe;
         this.anneeScolaire = anneeScolaire;
         this.semestre = semestre;
         this.seances = new ArrayList<>();
@@ -52,12 +52,12 @@ public class EmploiDuTemps {
         this.id = id;
     }
 
-    public Groupe getGroupe() {
-        return groupe;
+    public Classe getClasse() {
+        return classe;
     }
 
-    public void setGroupe(Groupe groupe) {
-        this.groupe = groupe;
+    public void setClasse(Classe classe) {
+        this.classe = classe;
     }
 
     public String getAnneeScolaire() {
