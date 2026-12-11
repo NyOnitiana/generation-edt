@@ -76,23 +76,17 @@ public class GenerationEdtServlet extends HttpServlet {
             );
 
             List<Salle> salles = List.of(
-                    new Salle(1L, "A101", 40,
-                            TypeSalle.CLASSROOM, true),
+                    new Salle(1L, "A101", 40, true),
 
-                    new Salle(2L, "A102", 30,
-                            TypeSalle.CLASSROOM, true),
+                    new Salle(2L, "A102", 30, true),
 
-                    new Salle(3L, "B201", 50,
-                            TypeSalle.CLASSROOM, true),
+                    new Salle(3L, "B201", 50, true),
 
-                    new Salle(4L, "LAB01", 25,
-                            TypeSalle.COMPUTER_LAB, true),
+                    new Salle(4L, "LAB01", 25, true),
 
-                    new Salle(5L, "LAB02", 30,
-                            TypeSalle.COMPUTER_LAB, true),
+                    new Salle(5L, "LAB02", 30, true),
 
-                    new Salle(6L, "AMP01", 100,
-                            TypeSalle.AMPHITHEATER, true)
+                    new Salle(6L, "AMP01", 100, true)
             );
 
             // 2. Lancer la génération

@@ -6,16 +6,13 @@ public class Salle {
     private Long id;
     private String nom;
     private int capacite;
-    private TypeSalle type;
     private boolean disponible;
 
-    public Salle(Long id, String nom, int capacite,
-                 TypeSalle type, boolean disponible) {
+    public Salle(Long id, String nom, int capacite, boolean disponible) {
 
         this.id = id;
         this.nom = nom;
         this.capacite = capacite;
-        this.type = type;
         this.disponible = disponible;
     }
 
@@ -45,10 +42,6 @@ public class Salle {
 
     public void setCapacite(int capacite) {
         this.capacite = capacite;
-    }
-
-    public TypeSalle getType() {
-        return type;
     }
 
     public boolean isDisponible() {

@@ -40,7 +40,8 @@ public class ProfDAOImpl implements IProfDAO
     public Optional<IProfesseur> findById(String idProf) throws SQLException 
     {
 
-        String sql = "SELECT id_prof, nom, prenom, email FROM PROF WHERE id_prof = ?";
+        // L'alias correspond au nom attendu par mapProfesseur.
+        String sql = "SELECT id_prof, nom, prenom, email, mot_de_passe_hash AS password FROM PROF WHERE id_prof = ?";
 
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) 
@@ -65,7 +66,8 @@ public class ProfDAOImpl implements IProfDAO
 
         List<IProfesseur> professeurs = new ArrayList<>();
 
-        String sql = "SELECT id_prof, nom, prenom, email FROM PROF";
+        // Le même alias est nécessaire au mapper utilisé par findAll.
+        String sql = "SELECT id_prof, nom, prenom, email, mot_de_passe_hash AS password FROM PROF";
 
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
@@ -120,7 +122,8 @@ public class ProfDAOImpl implements IProfDAO
             result.getString("id_prof"),
             result.getString("nom"),
             result.getString("prenom"),
-            result.getString("email")
+            result.getString("email"),
+            result.getString("password")
     );
 }
 }

@@ -2,17 +2,35 @@ package mg.generation_edt.model;
 
 public class ProfeseurImpl implements IProfesseur
 {
+<<<<<<< HEAD
     private String nom, prenom, email, id;
     
     public ProfeseurImpl(String id, String nom, String prenom, String email)
+=======
+    private String nom, prenom, email, id, password;
+    
+    public ProfeseurImpl(String id, String nom, String prenom, String email, String password)
+>>>>>>> develop
     {
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
+<<<<<<< HEAD
     }
 
     @Override
+=======
+        this.password = password;
+    }
+
+    @Override
+    public void setPassword(String Password)
+    {
+        this.password = Password;
+    }
+    @Override
+>>>>>>> develop
     public void setId(String id)
     {
         this.id = id;
@@ -59,4 +77,13 @@ public class ProfeseurImpl implements IProfesseur
     {
         return email;
     }
+<<<<<<< HEAD
+=======
+
+    @Override
+    public String getPassword()
+    {
+        return password;
+    }
+>>>>>>> develop
 }
