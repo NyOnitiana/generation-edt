@@ -37,7 +37,7 @@ public class GenerateurSeances {
                         "Une affectation est invalide");
             }
 
-            Long matiereId = affectation.getMatiere().getId();
+            Long matiereId = Long.valueOf(affectation.getMatiere().getId());
 
             if (matiereId == null) {
                 throw new IllegalArgumentException(

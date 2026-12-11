@@ -1,19 +1,20 @@
 
 package mg.generation_edt.model;
+import mg.generation_edt.model.matiere.*;;
 
 public class Seance {
 
     private Long id;
-    private Matiere matiere;
-    private Professeur professeur;
+    private IMatiere matiere;
+    private IProfesseur professeur;
     private Classe classe;
     private int dureeMinutes;
 
     private Creneau creneau;
     private Salle salle;
 
-    public Seance(Long id, Matiere matiere,
-            Professeur professeur, Classe classe,
+    public Seance(Long id, IMatiere matiere,
+            IProfesseur professeur, Classe classe,
             int dureeMinutes) {
 
         if (matiere == null || professeur == null || classe == null) {
@@ -42,11 +43,11 @@ public class Seance {
         return id;
     }
 
-    public Matiere getMatiere() {
+    public IMatiere getMatiere() {
         return matiere;
     }
 
-    public Professeur getProfesseur() {
+    public IProfesseur getProfesseur() {
         return professeur;
     }
 

@@ -5,6 +5,7 @@ import mg.generation_edt.model.Creneau;
 import mg.generation_edt.model.Salle;
 import mg.generation_edt.model.Seance;
 import java.util.Objects;
+import mg.generation_edt.model.matiere.*;
 
 import java.util.List;
 
@@ -49,8 +50,8 @@ public class ValidateurContraintes {
                     existante.getClasse());
 
             boolean memeMatiere = memeRessource(
-                    nouvelleSeance.getMatiere().getId(),
-                    existante.getMatiere().getId(),
+                    Long.valueOf(nouvelleSeance.getMatiere().getId()),
+                    Long.valueOf(existante.getMatiere().getId()),
                     nouvelleSeance.getMatiere(),
                     existante.getMatiere());
 
@@ -69,8 +70,8 @@ public class ValidateurContraintes {
             // 4. Un professeur ne peut pas enseigner
             // deux séances simultanément
             if (memeRessource(
-                    nouvelleSeance.getProfesseur().getId(),
-                    existante.getProfesseur().getId(),
+                    Long.parseLong(nouvelleSeance.getProfesseur().getId()),
+                    Long.parseLong(existante.getProfesseur().getId()),
                     nouvelleSeance.getProfesseur(),
                     existante.getProfesseur())) {
 

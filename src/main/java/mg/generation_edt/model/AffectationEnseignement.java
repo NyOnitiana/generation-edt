@@ -1,11 +1,12 @@
 
 package mg.generation_edt.model;
+import mg.generation_edt.model.matiere.*;;;
 
 public class AffectationEnseignement {
 
     private Long id;
-    private Professeur professeur;
-    private Matiere matiere;
+    private IProfesseur professeur;
+    private IMatiere matiere;
     private String niveau;
     private int nombreSeancesParSemaine;
     private int dureeSeanceMinutes;
@@ -14,8 +15,8 @@ public class AffectationEnseignement {
 
     public AffectationEnseignement(
             Long id,
-            Professeur professeur,
-            Matiere matiere,
+            IProfesseur professeur,
+            IMatiere matiere,
             String niveau,
             int nombreSeancesParSemaine,
             int dureeSeanceMinutes) {
@@ -46,11 +47,11 @@ public class AffectationEnseignement {
         return id;
     }
 
-    public Professeur getProfesseur() {
+    public IProfesseur getProfesseur() {
         return professeur;
     }
 
-    public Matiere getMatiere() {
+    public IMatiere getMatiere() {
         return matiere;
     }
 
