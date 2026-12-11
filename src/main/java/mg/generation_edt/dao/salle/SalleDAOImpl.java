@@ -43,7 +43,7 @@ public class SalleDAOImpl implements ISalleDAO
     @Override
     public Optional<Salle> findById(Long id) throws SQLException
     {
-        String sql = "SELECT * FROM SALLE WHERE id_ville = ?";
+        String sql = "SELECT * FROM SALLE WHERE id_salle = ?";
         
         try(Connection connection = DBConnection.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql))
@@ -127,8 +127,8 @@ public class SalleDAOImpl implements ISalleDAO
         int capacite = resultSet.getInt("capacite");
         String statut = resultSet.getString("statut");
 
-        Salle salle = new Salle(id, nom, capacite, false);
-        salle.setStatut(statut);
+        Salle salle = new Salle(id, nom, capacite,
+        "DISPONIBLE".equalsIgnoreCase(statut));
 
         return salle;
     }
