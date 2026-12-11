@@ -44,6 +44,7 @@
         </p>
 
     </form>
+    <a href="${pageContext.request.contextPath}/professeur">prof</a>
 
 </body>
 </html>
