@@ -24,6 +24,16 @@ public class DBConnection
         String username = DatabaseConfig.getUsername();
         String password = DatabaseConfig.getPassword();
 
+        // Rend le pilote visible à DriverManager sous Tomcat.
+        try
+        {
+            Class.forName("org.mariadb.jdbc.Driver");
+        }
+        catch (ClassNotFoundException e)
+        {
+            throw new SQLException("Pilote JDBC MariaDB introuvable", e);
+        }
+
         //Ouverture de la connection
         return DriverManager.getConnection(url, username, password);
     }

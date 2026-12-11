@@ -42,7 +42,7 @@ public class EtudiantDAOImpl implements IEtudiantDAO
                     etudiant.setNom(resultSet.getString("nom"));
                     etudiant.setPrenom(resultSet.getString("prenom"));
                     etudiant.setEmail(resultSet.getString("email"));
-                    etudiant.setClasse(resultSet.getString("classe"));
+                    etudiant.setIdClasse(resultSet.getInt("id_classe"));
 
                     return Optional.of(etudiant);
                 }
