@@ -2,6 +2,8 @@ package mg.generation_edt.service;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
 
 import mg.generation_edt.model.AffectationEnseignement;
 import mg.generation_edt.model.Classe;
@@ -89,5 +91,48 @@ public class GenerationEdtService {
 
         throw new IllegalStateException(
                 "Aucune salle disponible avec une capacité suffisante");
+    }
+
+    public List<EmploiDuTemps> genererPourClasses(
+            List<Classe> classes,
+            Map<Integer, List<AffectationEnseignement>> affectationsParClasse,
+            String anneeScolaire,
+            String semestre,
+            List<Creneau> creneaux,
+            List<Salle> salles) {
+
+        if (classes == null || affectationsParClasse == null) {
+            throw new IllegalArgumentException(
+                    "Les classes et leurs affectations sont obligatoires");
+        }
+
+        List<EmploiDuTemps> resultats = new ArrayList<>();
+
+        for (Classe classe : classes) {
+            if (classe == null || classe.getIdClasse() == null) {
+                throw new IllegalArgumentException(
+                        "Chaque classe doit avoir un identifiant");
+            }
+
+            List<AffectationEnseignement> affectations = affectationsParClasse.get(classe.getIdClasse());
+
+            if (affectations == null || affectations.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "Aucune affectation trouvée pour la classe "
+                                + classe.getNom());
+            }
+
+            EmploiDuTemps emploi = generer(
+                    classe,
+                    anneeScolaire,
+                    semestre,
+                    affectations,
+                    creneaux,
+                    salles);
+
+            resultats.add(emploi);
+        }
+
+        return resultats;
     }
 }
