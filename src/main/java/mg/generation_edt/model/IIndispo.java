@@ -1,13 +1,10 @@
 package mg.generation_edt.model;
 
-import mg.generation_edt.model.ProfeseurImpl;
-import mg.generation_edt.model.JourSemaine;
-
 public interface IIndispo
 {
     void decalre();
-    void setProf(ProfeseurImpl prof);
+    void setProf(IProfesseur prof);
     void setJour(JourSemaine jour);
-    ProfeseurImpl getProf();
+    IProfesseur getProf();
     JourSemaine getJourSemaine();
 }

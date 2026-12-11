@@ -1,8 +1,6 @@
 package mg.generation_edt.model;
 
-import mg.generation_edt.model.ProfeseurImpl;
-
-public class IndispoImpl implements  IIndispo
+public class IndispoImpl implements  IIndispo 
 {
     private ProfeseurImpl Prof;
     private JourSemaine Jour;
@@ -11,22 +9,31 @@ public class IndispoImpl implements  IIndispo
     {
     }
 
+    @Override
     public void decalre()
     {
 
     }
+
+    @Override
     public void setProf(ProfeseurImpl prof)
     {
         Prof = prof;
     }
+
+    @Override
     public void setJour(JourSemaine jour)
     {
         Jour = jour;
     }
+
+    @Override
     public ProfeseurImpl getProf()
     {
         return Prof;
     }
+
+    @Override
     public JourSemaine getJourSemaine()
     {
         return Jour;
