@@ -1,4 +1,3 @@
-
 package mg.generation_edt.model;
 
 import java.time.LocalTime;
