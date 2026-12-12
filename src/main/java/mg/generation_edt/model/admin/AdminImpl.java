@@ -3,6 +3,13 @@ package mg.generation_edt.model.admin;
 public class AdminImpl implements IAdmin
 {
     private String id, identifiant, mdpHashe;
+
+    public AdminImpl(String id, String identifiant, String mdpHashe)
+    {
+        this.id = id;
+        this.identifiant = identifiant;
+        this.mdpHashe = mdpHashe;
+    }
     public void setId(String id)    
     {
         this.id = id;
