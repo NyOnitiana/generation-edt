@@ -20,6 +20,10 @@ import mg.generation_edt.exception.MatiereException;
 import mg.generation_edt.model.IProfesseur;
 import mg.generation_edt.model.Salle;
 import mg.generation_edt.model.matiere.IMatiere;
+import mg.generation_edt.dao.classe.IClasseDAO;
+import mg.generation_edt.dao.classe.ClasseDAOImpl;
+import mg.generation_edt.dao.creneau.ICreneauDAO;
+import mg.generation_edt.dao.creneau.CreneauDAOImpl;
 
 @WebServlet("/admin/generation-edt")
 public class GenerationEdtServlet extends HttpServlet {
@@ -27,6 +31,8 @@ public class GenerationEdtServlet extends HttpServlet {
         private final IProfDAO professeurDAO = new ProfDAOImpl();
         private final IMatiereDAO matiereDAO = new MatiereDAOImpl();
         private final ISalleDAO salleDAO = new SalleDAOImpl();
+        private final IClasseDAO classeDAO = new ClasseDAOImpl();
+        private final ICreneauDAO creneauDAO = new CreneauDAOImpl();
 
         @Override
         protected void doGet(
@@ -56,18 +62,21 @@ public class GenerationEdtServlet extends HttpServlet {
                         List<IProfesseur> professeurs = professeurDAO.findAll();
                         List<IMatiere> matieres = matiereDAO.afficher();
                         List<Salle> salles = salleDAO.findAll();
+                        List<Classe> classes = classeDAO.findAll();
+                        List<Creneau> creneaux = creneauDAO.findAll();
 
                         request.setAttribute("nombreProfesseurs", professeurs.size());
                         request.setAttribute("nombreMatieres", matieres.size());
                         request.setAttribute("nombreSalles", salles.size());
+                        request.setAttribute("nombreClasses", classes.size());
+                        request.setAttribute("nombreCreneaux", creneaux.size());
 
                         if (demandeGeneration) {
                                 request.setAttribute(
                                                 "message",
-                                                "Données chargées. La génération depuis la BDD attend "
-                                                                + "les DAO des classes, affectations et créneaux.");
+                                                "Données chargées. La génération complète attend le DAO des affectations par classe.");
                         } else {
-                                request.setAttribute("message", "Données de la BDD chargées.");
+                                request.setAttribute("message", "Données disponibles chargées depuis la BDD.");
                         }
 
                 } catch (SQLException | MatiereException e) {
