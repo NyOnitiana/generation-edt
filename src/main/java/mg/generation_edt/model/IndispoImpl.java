@@ -2,7 +2,7 @@ package mg.generation_edt.model;
 
 public class IndispoImpl implements  IIndispo 
 {
-    private ProfeseurImpl Prof;
+    private IProfesseur Prof;
     private JourSemaine Jour;
 
     public IndispoImpl()
@@ -16,7 +16,7 @@ public class IndispoImpl implements  IIndispo
     }
 
     @Override
-    public void setProf(ProfeseurImpl prof)
+    public void setProf(IProfesseur prof)
     {
         Prof = prof;
     }
@@ -28,7 +28,7 @@ public class IndispoImpl implements  IIndispo
     }
 
     @Override
-    public ProfeseurImpl getProf()
+    public IProfesseur getProf()
     {
         return Prof;
     }
