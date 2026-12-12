@@ -5,8 +5,10 @@ import java.util.Optional;
 
 import mg.generation_edt.dao.etudiant.EtudiantDAOImpl;
 import mg.generation_edt.dao.ProfDAOImpl;
+import mg.generation_edt.dao.admin.AdminDAOImpl;
 import mg.generation_edt.model.Etudiant;
 import mg.generation_edt.model.IProfesseur;
+import mg.generation_edt.model.admin.IAdmin;
 
 
 public class UIDidentify {
@@ -32,10 +34,8 @@ public class UIDidentify {
         return uidprof;
     }
 
-    public static  boolean existeAdmin(String uid) throws SQLException
+    public static  Optional<IAdmin> existeAdmin(String uid) throws SQLException
     {
-        boolean validate = false;
-
-        return validate;
+        return new AdminDAOImpl().findById(uid);
     }
 }
