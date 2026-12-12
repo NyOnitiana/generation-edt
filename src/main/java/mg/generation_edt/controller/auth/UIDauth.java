@@ -60,10 +60,11 @@ public class UIDauth extends HttpServlet {
                 request.getRequestDispatcher("/WEB-INF/views/common/MDPauth.jsp").forward(request, response);
             }
             //Verify admin
-            else if(UIDidentify.existeAdmin(uid)) {
+            else if(!UIDidentify.existeAdmin(uid).isEmpty()) {
 
                 HttpSession session = request.getSession();
 
+                session.setAttribute("BDpass", UIDidentify.existeAdmin(uid).get().getMdpHashe());
                 session.setAttribute("pendingIdentifiant", uid);
                 session.setAttribute("pendingRole", "ADMIN");
 
@@ -79,7 +80,7 @@ public class UIDauth extends HttpServlet {
         } catch(SQLException e) {
             getServletContext().log("Erreur lors de la recherche de l'utilisateur", e);
 
-            request.setAttribute("erreur", "Une erreur est survenue. Veuillez reessayer.");
+            request.setAttribute("erreur", "Une erreur est survenue. Veuillez reessayer." + e);
             doGet(request, response);
         }
     }
