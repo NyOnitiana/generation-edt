@@ -1,0 +1,84 @@
+package mg.generation_edt.controller.admin;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import mg.generation_edt.dao.IProfDAO;
+import mg.generation_edt.dao.ProfDAOImpl;
+import mg.generation_edt.dao.matiere.IMatiereDAO;
+import mg.generation_edt.dao.matiere.MatiereDAOImpl;
+import mg.generation_edt.dao.salle.ISalleDAO;
+import mg.generation_edt.dao.salle.SalleDAOImpl;
+import mg.generation_edt.exception.MatiereException;
+import mg.generation_edt.model.IProfesseur;
+import mg.generation_edt.model.Salle;
+import mg.generation_edt.model.matiere.IMatiere;
+
+@WebServlet("/admin/generation-edt")
+public class GenerationEdtServlet extends HttpServlet {
+
+        private final IProfDAO professeurDAO = new ProfDAOImpl();
+        private final IMatiereDAO matiereDAO = new MatiereDAOImpl();
+        private final ISalleDAO salleDAO = new SalleDAOImpl();
+
+        @Override
+        protected void doGet(
+                        HttpServletRequest request,
+                        HttpServletResponse response)
+                        throws ServletException, IOException {
+
+                chargerDonnees(request, response, false);
+        }
+
+        @Override
+        protected void doPost(
+                        HttpServletRequest request,
+                        HttpServletResponse response)
+                        throws ServletException, IOException {
+
+                chargerDonnees(request, response, true);
+        }
+
+        private void chargerDonnees(
+                        HttpServletRequest request,
+                        HttpServletResponse response,
+                        boolean demandeGeneration)
+                        throws ServletException, IOException {
+
+                try {
+                        List<IProfesseur> professeurs = professeurDAO.findAll();
+                        List<IMatiere> matieres = matiereDAO.afficher();
+                        List<Salle> salles = salleDAO.findAll();
+
+                        request.setAttribute("nombreProfesseurs", professeurs.size());
+                        request.setAttribute("nombreMatieres", matieres.size());
+                        request.setAttribute("nombreSalles", salles.size());
+
+                        if (demandeGeneration) {
+                                request.setAttribute(
+                                                "message",
+                                                "Données chargées. La génération depuis la BDD attend "
+                                                                + "les DAO des classes, affectations et créneaux.");
+                        } else {
+                                request.setAttribute("message", "Données de la BDD chargées.");
+                        }
+
+                } catch (SQLException | MatiereException e) {
+                        response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                        request.setAttribute(
+                                        "message",
+                                        "Impossible de charger les données depuis la BDD.");
+                }
+
+                request.getRequestDispatcher(
+                                "/WEB-INF/views/admin/generation_edt.jsp")
+                                .forward(request, response);
+        }
+}
