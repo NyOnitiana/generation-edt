@@ -14,6 +14,10 @@ public interface ISalleDAO
 
     List<Salle> findAll() throws SQLException;
 
+    List<Salle> findAllDisponibles() throws SQLException;
+
+    boolean estDisponiblePourCreneau(Long idSalle, Long idCreneau) throws SQLException;
+
     boolean update(Salle salle) throws SQLException;
 
     boolean delete(Long id) throws SQLException;
