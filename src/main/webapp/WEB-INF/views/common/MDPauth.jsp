@@ -19,7 +19,7 @@
         <body class="auth-page">
             <main class="auth-card">
                 <a class="brand auth-brand" href="${pageContext.request.contextPath}/">
-                    <img class="brand-mark" src="${pageContext.request.contextPath}/assets/images/logo.svg" alt="Logo du site" class="brand-mark">
+                    <img class="brand-mark" src="${pageContext.request.contextPath}/assets/images/Logo.svg" alt="Logo du site" class="brand-mark">
                     <span>
                         <strong>Générateur</strong><small>d’Emploi du Temps</small>
                     </span>

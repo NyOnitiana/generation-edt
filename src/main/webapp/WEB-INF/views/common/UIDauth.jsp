@@ -12,13 +12,12 @@
     <body class="auth-page">
         <main class="auth-card">
             <a class="brand auth-brand" href="${pageContext.request.contextPath}/">
-                <img class="brand-mark" src="${pageContext.request.contextPath}/assets/images/logo.svg" alt="Logo du site" class="brand-mark">
+                <img class="brand-mark" src="${pageContext.request.contextPath}/assets/images/Logo.svg" alt="Logo du site" class="brand-mark">
                 <span>
                     <strong>Générateur</strong> <small>d’Emploi du Temps</small>
                 </span>
             </a>
             <p class="eyebrow">Espace sécurisé</p>
-            <h1>Bienvenue</h1>
             <p class="auth-intro">Entrez votre identifiant pour accéder à votre espace.</p>
         <%-- Affichage des erreurs --%>
             <% if (request.getAttribute("erreur") !=null) { %>
