@@ -10,11 +10,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.generation_edt.dao.ISeanceDAO;
-import mg.generation_edt.dao.SeanceDAOImpl;
+import mg.generation_edt.service.SeanceService;
 
 @WebServlet("/prof/valider-seance")
 public class ProfValidationServlet extends HttpServlet {
+
+    private final SeanceService seanceService = new SeanceService();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -46,22 +47,9 @@ public class ProfValidationServlet extends HttpServlet {
         try {
             int idSeance = Integer.parseInt(idSeanceParam);
 
-            String statut;
-
-            if ("accepter".equals(action)) {
-                statut = "ACCEPTEE";
-            } else if ("refuser".equals(action)) {
-                statut = "REFUSEE";
-            } else {
-                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
-                        "Action invalide.");
-                return;
-            }
-
-            ISeanceDAO seanceDAO = new SeanceDAOImpl();
-
-            boolean modifie = seanceDAO.updateStatutProf(
-                    idSeance, identifiant, statut);
+            boolean modifie = seanceService.validerSeance(
+                    idSeance, identifiant, action
+            );
 
             if (modifie) {
                 session.setAttribute("messageValidation",
@@ -76,6 +64,11 @@ public class ProfValidationServlet extends HttpServlet {
                     "Identifiant de séance invalide.");
             return;
 
+        } catch (IllegalArgumentException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    e.getMessage());
+            return;
+
         } catch (SQLException e) {
             throw new ServletException(
                     "Erreur lors de la validation de la séance.", e);
@@ -85,4 +78,3 @@ public class ProfValidationServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + "/prof");
     }
 }
-
