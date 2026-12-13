@@ -27,6 +27,9 @@ import mg.generation_edt.dao.creneau.ICreneauDAO;
 import mg.generation_edt.dao.creneau.CreneauDAOImpl;
 import mg.generation_edt.dao.professeur.IProfMatiereDAO;
 import mg.generation_edt.dao.professeur.ProfMatiereDAOImpl;
+import mg.generation_edt.dao.semestre.ISemestreDAO;
+import mg.generation_edt.dao.semestre.SemestreDAOImpl;
+import mg.generation_edt.model.Semestre;
 
 @WebServlet("/admin/generation-edt")
 public class GenerationEdtServlet extends HttpServlet {
@@ -37,6 +40,7 @@ public class GenerationEdtServlet extends HttpServlet {
         private final IClasseDAO classeDAO = new ClasseDAOImpl();
         private final ICreneauDAO creneauDAO = new CreneauDAOImpl();
         private final IProfMatiereDAO profMatiereDAO = new ProfMatiereDAOImpl();
+        private final ISemestreDAO semestreDAO = new SemestreDAOImpl();
 
         @Override
         protected void doGet(
@@ -68,6 +72,7 @@ public class GenerationEdtServlet extends HttpServlet {
                         List<Salle> salles = salleDAO.findAll();
                         List<Classe> classes = classeDAO.findAll();
                         List<Creneau> creneaux = creneauDAO.findAll();
+                        List<Semestre> semestres = semestreDAO.findAll();
                         List<Map<String, Object>> associationsProfMatiere = profMatiereDAO.listerAssociations();
 
                         request.setAttribute("nombreProfesseurs", professeurs.size());
@@ -78,6 +83,7 @@ public class GenerationEdtServlet extends HttpServlet {
                         request.setAttribute(
                                         "nombreAssociationsProfMatiere",
                                         associationsProfMatiere.size());
+                        request.setAttribute("nombreSemestres", semestres.size());
 
                         if (demandeGeneration) {
                                 request.setAttribute(
