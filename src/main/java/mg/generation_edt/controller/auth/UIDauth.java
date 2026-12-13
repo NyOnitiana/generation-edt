@@ -10,7 +10,14 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
+import mg.generation_edt.model.UIDidentify;
+import mg.generation_edt.model.IAdmin;
+import mg.generation_edt.model.IEtudiant;
 import mg.generation_edt.model.IProfesseur;
+import mg.generation_edt.model.Admin;
+import mg.generation_edt.model.Professeur;
+import mg.generation_edt.model.Etudiant;
 
 @WebServlet("/UIDauth")
 public class UIDauth extends HttpServlet {
