@@ -10,7 +10,7 @@
 <body>
 <header class="site-header">
     <a class="brand" href="${pageContext.request.contextPath}/">
-        <img class="brand-mark" src="${pageContext.request.contextPath}/assets/images/logo.svg" alt="Logo du site" class="brand-mark">
+        <img class="brand-mark" src="${pageContext.request.contextPath}/assets/images/Logo.svg" alt="Logo du site" class="brand-mark">
         <span><strong>Générateur</strong><small>d’Emploi du Temps</small></span>
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
