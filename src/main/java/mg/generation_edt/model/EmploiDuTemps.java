@@ -36,7 +36,7 @@ public class EmploiDuTemps {
     public List<Seance> getSeancesParJour(JourSemaine jour) {
         List<Seance> resultat = new ArrayList<>();
         for (Seance seance : seances) {
-            Creneau creneau = seance.getCreneau();
+            Creneau creneau = seance.getCreneauObjet();
             if (creneau != null && creneau.getJour() == jour) {
                 resultat.add(seance);
             }
