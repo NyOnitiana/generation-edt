@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-@WebServlet("/professeur")
+@WebServlet("/admin/professeur")
 public class ProfesseurServlet extends HttpServlet
 {
     @Override
