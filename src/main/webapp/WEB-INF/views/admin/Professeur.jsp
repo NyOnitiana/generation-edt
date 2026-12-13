@@ -32,6 +32,11 @@
     String erreur = (String) request.getAttribute("erreur");
 
     String ctx = request.getContextPath();
+    String identifiant = (String) session.getAttribute("identifiant");
+    String initiale = identifiant == null || identifiant.isBlank()
+        ? "A"
+        : identifiant.substring(0, 1).toUpperCase();
+    String role = (String) session.getAttribute("role");
 %>
 
 <!DOCTYPE html>
@@ -40,162 +45,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestion des professeurs</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f3f5f9;
-    color: #263247;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 35px auto;
-    padding: 20px;
-}
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-h1 {
-    font-size: 27px;
-    margin: 0;
-}
-
-.subtitle {
-    color: #788398;
-    margin-top: 8px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0,0,0,.04);
-}
-
-h2 {
-    font-size: 19px;
-    margin-top: 0;
-    margin-bottom: 20px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-label {
-    font-weight: 600;
-    font-size: 14px;
-}
-
-input, select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #dce1e9;
-    border-radius: 6px;
-    font-size: 14px;
-}
-
-button, .btn {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-.primary { background: #3157bd; }
-.success { background: #159568; }
-.warning { background: #df9826; }
-.danger { background: #d94c4c; }
-
-.actions {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-}
-
-.submit {
-    margin-top: 20px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    text-align: left;
-    padding: 13px;
-    border-bottom: 1px solid #edf0f4;
-}
-
-th {
-    background: #f7f8fb;
-    color: #536078;
-    font-size: 13px;
-}
-
-td {
-    font-size: 14px;
-}
-
-.alert {
-    padding: 12px;
-    border-radius: 6px;
-    margin-bottom: 18px;
-}
-
-.ok {
-    background: #e5f7ee;
-    color: #16764e;
-}
-
-.error {
-    background: #fdeaea;
-    color: #a52d2d;
-}
-
-@media(max-width: 700px) {
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .container {
-        padding: 12px;
-    }
-
-    .card {
-        overflow-x: auto;
-    }
-}
-</style>
+<link rel="stylesheet" href="<%= ctx %>/assets/css/admin.css">
 </head>
 
-<body>
+<body class="admin-page">
 
-<div class="container">
+    <aside class="sidebar">
+        <a class="admin-brand" href="<%= ctx %>/admin">
+            <img src="<%= ctx %>/assets/images/Logo.svg" alt="Logo du site">
+            <span><strong>Générateur</strong><small>Emploi du temps</small></span>
+        </a>
+
+        <p class="sidebar-label">MENU PRINCIPAL</p>
+        <nav class="sidebar-nav" aria-label="Navigation admin">
+            <a href="<%= ctx %>/admin"><span class="nav-icon">⌂</span>Accueil</a>
+            <a href="<%= ctx %>/admin/matieres"><span class="nav-icon">▤</span>Gestion des matières</a>
+            <a class="selected" href="<%= ctx %>/admin/professeurs"><span class="nav-icon">♙</span>Gestion des professeurs</a>
+            <a href="<%= ctx %>/admin/salles"><span class="nav-icon">▦</span>Gestion des salles</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-menu">
+                <details>
+                    <summary>
+                        <span class="avatar"><%= initiale %></span>
+                        <span class="profile-name"><strong><%= "ADMIN".equals(role) ? "Administrateur" : "Compte connecté" %></strong><small><%= identifiant == null ? "" : identifiant %></small></span>
+                        <span class="profile-arrow">⌃</span>
+                    </summary>
+                    <div class="profile-dropdown">
+                        <span class="dropdown-user"><%= identifiant == null ? "Compte connecté" : identifiant %></span>
+                        <form action="<%= ctx %>/logout" method="post">
+                            <button type="submit">Se déconnecter</button>
+                        </form>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+    <header class="page-topbar">
+        <span>Gestion des professeurs</span>
+    </header>
+
+    <div class="container">
 
     <div class="header">
         <div>
@@ -466,7 +359,8 @@ td {
 
     </div>
 
-</div>
+    </div>
+    </main>
 
 </body>
 </html>
