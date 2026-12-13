@@ -62,7 +62,7 @@ public class LoginServlet extends HttpServlet {
                 }
             } else {
                 request.setAttribute("erreur", "Mot de passe incorrect");
-                //request.getRequestDispatcher("/WEB-INF/views/common/MDPauth.jsp").forward(request, response);
+                request.getRequestDispatcher("/WEB-INF/views/common/MDPauth.jsp").forward(request, response);
 
             }
 

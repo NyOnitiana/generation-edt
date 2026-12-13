@@ -11,16 +11,25 @@
 
         <head>
             <meta charset="UTF-8">
-            <title>Authentification - MDP</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Mot de passe | Générateur d'emploi du temps</title>
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/app.css">
         </head>
 
-        <body>
-            <main>
-                <h1>EMPLOI DU TEMPS UNIVERSITAIRE</h1>
-                <h3>
+        <body class="auth-page">
+            <main class="auth-card">
+                <a class="brand auth-brand" href="${pageContext.request.contextPath}/">
+                    <img class="brand-mark" src="${pageContext.request.contextPath}/assets/images/logo.svg" alt="Logo du site" class="brand-mark">
+                    <span>
+                        <strong>Générateur</strong><small>d’Emploi du Temps</small>
+                    </span>
+                </a>
+                <p class="eyebrow">Dernière étape</p>
+                <h1>Votre mot de passe</h1>
+                <h3 class="welcome-text">
                     <%= bienvenue %>
                 </h3>
-                <p>Identifiant: <%= identifiant%>
+                <p class="identity">Identifiant : <strong><%= identifiant%></strong>
                 </p>
                 <% if (request.getAttribute("erreur") !=null) { %>
                     <p style="color: red;">
@@ -28,7 +37,7 @@
                     </p>
                 <% } %>
 
-                <form action="${pageContext.request.contextPath}/login" method="post">
+                <form action="${pageContext.request.contextPath}/login" method="post" class="auth-form">
                     <label for="password">Mot de passe: </label>
                     <input type="password"
                            id="password"
@@ -37,8 +46,9 @@
                            required
                     >
 
-                    <button type="submit">Se connecter</button>
+                    <button class="button" type="submit">Se connecter <span aria-hidden="true">→</span></button>
                 </form>
+                <p class="auth-footer"><a href="${pageContext.request.contextPath}/UIDauth">← Changer d'identifiant</a></p>
             </main>
         </body>
 

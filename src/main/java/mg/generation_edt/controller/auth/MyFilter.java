@@ -25,7 +25,10 @@ public class MyFilter implements Filter {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         
         //fichier public soit fichiers qui passent auto le filtre
-        boolean publique = path.equals("/UIDauth") 
+        boolean publique = path.equals("")
+                || path.equals("/")
+                || path.equals("/index.jsp")
+                || path.equals("/UIDauth")
                 || path.startsWith("/assets"); 
 
 
