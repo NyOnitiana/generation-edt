@@ -9,7 +9,6 @@ public class IndispoImpl implements  IIndispo
     {
     }
 
-    @Override
     public void decalre()
     {
 
