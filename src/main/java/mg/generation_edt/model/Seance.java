@@ -1,6 +1,7 @@
 package mg.generation_edt.model;
 
 import java.time.LocalTime;
+import mg.generation_edt.model.matiere.IMatiere;
 
 public class Seance {
 
@@ -13,6 +14,98 @@ public class Seance {
     private String salle;
     private String statutProf;
 
+    // pour la génération
+    private Classe classeObjet;
+    private IMatiere matiereObjet;
+    private IProfesseur professeurObjet;
+    private int dureeMinutes;
+    private Creneau creneauObjet;
+    private Salle salleObjet;
+
+    // constructeur pour la génération
+    public Seance(
+            IMatiere matiere,
+            IProfesseur professeur,
+            Classe classe,
+            int dureeMinutes) {
+
+        if (matiere == null || professeur == null || classe == null) {
+            throw new IllegalArgumentException(
+                    "Matière, professeur et classe obligatoires");
+        }
+
+        if (dureeMinutes <= 0) {
+            throw new IllegalArgumentException(
+                    "La durée doit être positive");
+        }
+
+        this.matiereObjet = matiere;
+        this.professeurObjet = professeur;
+        this.classeObjet = classe;
+        this.dureeMinutes = dureeMinutes;
+
+        this.matiere = matiere.getNom();
+        this.classe = classe.getNom() + " " + classe.getNiveau();
+    }
+
+    /*
+     * Méthodes pour la génération
+     */
+    public void programmer(Creneau creneau, Salle salle) {
+        if (creneau == null || salle == null) {
+            throw new IllegalArgumentException(
+                    "Créneau et salle obligatoires");
+        }
+
+        this.creneauObjet = creneau;
+        this.salleObjet = salle;
+
+        this.jour = creneau.getJour();
+        this.heureDebut = creneau.getHeureDebut();
+        this.heureFin = creneau.getHeureFin();
+        this.salle = salle.getNom();
+    }
+
+    public void deprogrammer() {
+        this.creneauObjet = null;
+        this.salleObjet = null;
+
+        this.jour = null;
+        this.heureDebut = null;
+        this.heureFin = null;
+        this.salle = null;
+    }
+
+    /*
+     * Getters pour la génération
+     */
+    public Classe getClasseObjet() {
+        return classeObjet;
+    }
+
+    public IMatiere getMatiereObjet() {
+        return matiereObjet;
+    }
+
+    public IProfesseur getProfesseurObjet() {
+        return professeurObjet;
+    }
+
+    public int getDureeMinutes() {
+        return dureeMinutes;
+    }
+
+    public Creneau getCreneauObjet() {
+        return creneauObjet;
+    }
+
+    public Salle getSalleObjet() {
+        return salleObjet;
+    }
+
+    /*
+     * getter et setter pour le EDT déjà généré
+     */
     // Constructeur vide
     public Seance() {
     }
