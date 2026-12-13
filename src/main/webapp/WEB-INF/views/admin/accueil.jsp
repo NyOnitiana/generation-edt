@@ -11,7 +11,7 @@
         <a href="${pageContext.request.contextPath}/admin/matieres">
             Gestion des matières
         </a>
-        <a href="${pageContext.request.contextPath}/professeur">
+        <a href="${pageContext.request.contextPath}/admin/professeurs">
             Gestion des professeurs
         </a>
     </nav>
