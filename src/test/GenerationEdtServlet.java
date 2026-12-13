@@ -3,6 +3,7 @@ package mg.generation_edt.controller.admin;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -24,6 +25,8 @@ import mg.generation_edt.dao.classe.IClasseDAO;
 import mg.generation_edt.dao.classe.ClasseDAOImpl;
 import mg.generation_edt.dao.creneau.ICreneauDAO;
 import mg.generation_edt.dao.creneau.CreneauDAOImpl;
+import mg.generation_edt.dao.professeur.IProfMatiereDAO;
+import mg.generation_edt.dao.professeur.ProfMatiereDAOImpl;
 
 @WebServlet("/admin/generation-edt")
 public class GenerationEdtServlet extends HttpServlet {
@@ -33,6 +36,7 @@ public class GenerationEdtServlet extends HttpServlet {
         private final ISalleDAO salleDAO = new SalleDAOImpl();
         private final IClasseDAO classeDAO = new ClasseDAOImpl();
         private final ICreneauDAO creneauDAO = new CreneauDAOImpl();
+        private final IProfMatiereDAO profMatiereDAO = new ProfMatiereDAOImpl();
 
         @Override
         protected void doGet(
@@ -64,12 +68,16 @@ public class GenerationEdtServlet extends HttpServlet {
                         List<Salle> salles = salleDAO.findAll();
                         List<Classe> classes = classeDAO.findAll();
                         List<Creneau> creneaux = creneauDAO.findAll();
+                        List<Map<String, Object>> associationsProfMatiere = profMatiereDAO.listerAssociations();
 
                         request.setAttribute("nombreProfesseurs", professeurs.size());
                         request.setAttribute("nombreMatieres", matieres.size());
                         request.setAttribute("nombreSalles", salles.size());
                         request.setAttribute("nombreClasses", classes.size());
                         request.setAttribute("nombreCreneaux", creneaux.size());
+                        request.setAttribute(
+                                        "nombreAssociationsProfMatiere",
+                                        associationsProfMatiere.size());
 
                         if (demandeGeneration) {
                                 request.setAttribute(
