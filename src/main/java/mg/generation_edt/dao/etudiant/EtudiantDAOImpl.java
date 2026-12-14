@@ -22,6 +22,7 @@ public class EtudiantDAOImpl implements IEtudiantDAO
                 + "e.nom, "
                 + "e.prenom, "
                 + "e.email, "
+                + "c.id_classe AS id_classe, "
                 + "c.nom AS classe "
                 + "FROM ETUDIANT e "
                 + "INNER JOIN CLASSE c "

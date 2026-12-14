@@ -1,35 +1,64 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
 <%@ page import="mg.generation_edt.model.Seance" %>
+<%
+    String ctx = request.getContextPath();
+    String identifiant = (String) session.getAttribute("identifiant");
+    String initiale = identifiant == null || identifiant.isBlank()
+        ? "P"
+        : identifiant.substring(0, 1).toUpperCase();
+%>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Espace professeur</title>
+    <link rel="stylesheet" href="<%= ctx %>/assets/css/prof.css">
 </head>
 
-<body>
+<body class="prof-page">
+<aside class="prof-sidebar">
+    <a class="prof-brand" href="<%= ctx %>/prof">
+        <img src="<%= ctx %>/assets/images/Logo.svg" alt="Logo du site">
+        <span><strong>Générateur</strong><small>Emploi du temps</small></span>
+    </a>
 
-<header>
-    <h1>Espace professeur</h1>
-</header>
+    <p class="prof-sidebar-label">ESPACE PROFESSEUR</p>
+    <nav class="prof-nav" aria-label="Navigation professeur">
+        <a class="selected" href="<%= ctx %>/prof"><span>⌂</span>Mes propositions</a>
+    </nav>
 
-<main>
-
-    <div class="carte">
-        <h2>Bienvenue</h2>
-
-        <p>
-            Identifiant du professeur connecté :
-            <strong>${identifiantProf}</strong>
-        </p>
-
-        <p>
-            Consultez vos propositions d'emploi du temps et indiquez
-            votre disponibilité pour chaque séance.
-        </p>
+    <div class="prof-profile">
+        <details class="prof-profile-menu">
+            <summary>
+                <span class="prof-avatar"><%= initiale %></span>
+                <span class="prof-profile-name"><strong>Professeur</strong><small><%= identifiant == null ? "Compte connecté" : identifiant %></small></span>
+                <span class="prof-profile-arrow">⌃</span>
+            </summary>
+            <div class="prof-profile-dropdown">
+                <span><%= identifiant == null ? "Compte connecté" : identifiant %></span>
+                <form action="<%= ctx %>/logout" method="post">
+                    <button type="submit">Se déconnecter</button>
+                </form>
+            </div>
+        </details>
     </div>
+</aside>
+
+<main class="prof-main">
+    <header class="prof-topbar">
+        <span>Mon espace</span>
+        <span class="prof-connection"><i></i>Session active</span>
+    </header>
+
+    <section class="prof-content">
+        <div class="prof-welcome">
+            <p class="prof-kicker">TABLEAU DE BORD</p>
+            <h1>Bonjour, <%= identifiant == null ? "professeur" : identifiant %></h1>
+            <p>Consultez les séances proposées et indiquez votre disponibilité pour chacune d'elles.</p>
+        </div>
 
     <%
         String message = (String) session.getAttribute("messageValidation");
@@ -37,15 +66,20 @@
         if (message != null) {
             session.removeAttribute("messageValidation");
     %>
-        <div class="message">
+        <div class="prof-message">
             <%= message %>
         </div>
     <%
         }
     %>
 
-    <div class="carte">
-        <h2>Mes propositions d'emploi du temps</h2>
+    <section class="prof-card">
+        <div class="prof-card-heading">
+            <div>
+                <p class="prof-kicker">ORGANISATION</p>
+                <h2>Mes propositions d'emploi du temps</h2>
+            </div>
+        </div>
 
         <%
             List<Seance> seances =
@@ -54,7 +88,8 @@
             if (seances != null && !seances.isEmpty()) {
         %>
 
-        <table>
+        <div class="prof-table-wrap">
+        <table class="prof-table">
             <thead>
                 <tr>
                     <th>Jour</th>
@@ -92,7 +127,7 @@
                     <td>
                         <% if ("A_PROPOSER".equals(seance.getStatutProf())) { %>
 
-                        <div class="actions">
+                        <div class="prof-actions">
 
                             <form method="post"
                                   action="${pageContext.request.contextPath}/prof/valider-seance">
@@ -106,7 +141,7 @@
                                        value="accepter">
 
                                 <button type="submit"
-                                        class="btn btn-accepter">
+                                        class="prof-button prof-accept">
                                     Accepter
                                 </button>
 
@@ -124,7 +159,7 @@
                                        value="refuser">
 
                                 <button type="submit"
-                                        class="btn btn-refuser">
+                                        class="prof-button prof-refuse">
                                     Refuser
                                 </button>
 
@@ -144,19 +179,21 @@
 
             </tbody>
         </table>
+        </div>
 
         <%
             } else {
         %>
 
-        <p class="vide">
+        <p class="prof-empty">
             Aucune proposition d'emploi du temps disponible.
         </p>
 
         <% } %>
 
-    </div>
+    </section>
 
+    </section>
 </main>
 
 </body>

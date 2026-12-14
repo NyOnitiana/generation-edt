@@ -1,82 +1,97 @@
 package mg.generation_edt.model;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EmploiDuTemps {
-
-    private Long id;
-    private Classe classe;
+public class EmploiDuTemps
+{
+    private int idEdt;
+    private int idClasse;
+    private int idSemestre;
+    private String nomSemestre;
     private String anneeScolaire;
-    private String semestre;
-    private List<Seance> seances;
+    private LocalDateTime dateGeneration;
+    private String statut;
+    private List<Seance> seances = new ArrayList<>();
 
-    public EmploiDuTemps(Long id, Classe classe, String anneeScolaire, String semestre) {
-        this.id = id;
-        this.classe = classe;
-        this.anneeScolaire = anneeScolaire;
-        this.semestre = semestre;
-        this.seances = new ArrayList<>();
+    public int getIdEdt()
+    {
+        return idEdt;
     }
 
-    public void ajouterSeance(Seance seance) {
-        if (seance != null) {
-            this.seances.add(seance);
-        }
+    public void setIdEdt(int idEdt)
+    {
+        this.idEdt = idEdt;
     }
 
-    public void supprimerSeance(Seance seance) {
-        this.seances.remove(seance);
+    public int getIdClasse()
+    {
+        return idClasse;
     }
 
-    public List<Seance> getSeances() {
-        return seances;
+    public void setIdClasse(int idClasse)
+    {
+        this.idClasse = idClasse;
     }
 
-    public List<Seance> getSeancesParJour(JourSemaine jour) {
-        List<Seance> resultat = new ArrayList<>();
-        for (Seance seance : seances) {
-            Creneau creneau = seance.getCreneauObjet();
-            if (creneau != null && creneau.getJour() == jour) {
-                resultat.add(seance);
-            }
-        }
-        return resultat;
+    public int getIdSemestre()
+    {
+        return idSemestre;
     }
 
-    public Long getId() {
-        return id;
+    public void setIdSemestre(int idSemestre)
+    {
+        this.idSemestre = idSemestre;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public String getNomSemestre()
+    {
+        return nomSemestre;
     }
 
-    public Classe getClasse() {
-        return classe;
+    public void setNomSemestre(String nomSemestre)
+    {
+        this.nomSemestre = nomSemestre;
     }
 
-    public void setClasse(Classe classe) {
-        this.classe = classe;
-    }
-
-    public String getAnneeScolaire() {
+    public String getAnneeScolaire()
+    {
         return anneeScolaire;
     }
 
-    public void setAnneeScolaire(String anneeScolaire) {
+    public void setAnneeScolaire(String anneeScolaire)
+    {
         this.anneeScolaire = anneeScolaire;
     }
 
-    public String getSemestre() {
-        return semestre;
+    public LocalDateTime getDateGeneration()
+    {
+        return dateGeneration;
     }
 
-    public void setSemestre(String semestre) {
-        this.semestre = semestre;
+    public void setDateGeneration(LocalDateTime dateGeneration)
+    {
+        this.dateGeneration = dateGeneration;
     }
 
-    public void setSeances(List<Seance> seances) {
-        this.seances = seances;
+    public String getStatut()
+    {
+        return statut;
+    }
+
+    public void setStatut(String statut)
+    {
+        this.statut = statut;
+    }
+
+    public List<Seance> getSeances()
+    {
+        return seances;
+    }
+
+    public void setSeances(List<Seance> seances)
+    {
+        this.seances = seances == null ? new ArrayList<>() : seances;
     }
 }

@@ -13,6 +13,8 @@ public class Seance {
     private String matiere;
     private String salle;
     private String statutProf;
+    private String nomProfesseur;
+    private String prenomProfesseur;
 
     // pour la génération
     private Classe classeObjet;
@@ -173,5 +175,21 @@ public class Seance {
 
     public void setStatutProf(String statutProf) {
         this.statutProf = statutProf;
+    }
+
+    public String getNomProfesseur() {
+        return nomProfesseur;
+    }
+
+    public void setNomProfesseur(String nomProfesseur) {
+        this.nomProfesseur = nomProfesseur;
+    }
+
+    public String getPrenomProfesseur() {
+        return prenomProfesseur;
+    }
+
+    public void setPrenomProfesseur(String prenomProfesseur) {
+        this.prenomProfesseur = prenomProfesseur;
     }
 }
