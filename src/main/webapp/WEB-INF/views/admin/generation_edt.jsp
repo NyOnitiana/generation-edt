@@ -6,6 +6,7 @@
 <%@ page import="mg.generation_edt.model.Seance" %>
 <%@ page import="mg.generation_edt.model.JourSemaine" %>
 <%@ page import="mg.generation_edt.model.EmploiDuTemps" %>
+<%@ page import="mg.generation_edt.model.Semestre" %>
 <%
     String ctx = request.getContextPath();
     String identifiant = (String) session.getAttribute("identifiant");
@@ -31,6 +32,8 @@
 <%
     List<EmploiDuTemps> emploisDuTemps =
         (List<EmploiDuTemps>) request.getAttribute("emploisDuTemps");
+    List<Semestre> semestres =
+    (List<Semestre>) request.getAttribute("semestres");
 
     boolean generationEffectuee =
         emploisDuTemps != null && !emploisDuTemps.isEmpty();
@@ -106,6 +109,27 @@
                     <p><span>Après-midi</span><strong>13h00 - 17h00</strong></p>
                 </div>
                 <form method="post" action="${pageContext.request.contextPath}/admin/generation-edt">
+                    <label for="anneeScolaire">Année scolaire</label>
+                    <input
+                        id="anneeScolaire"
+                        name="anneeScolaire"
+                        type="text"
+                        placeholder="2026-2027"
+                        required>
+
+                    <label for="idSemestre">Semestre</label>
+                    <select id="idSemestre" name="idSemestre" required>
+                        <option value="">Choisir un semestre</option>
+
+                        <% if (semestres != null) {
+                            for (Semestre semestre : semestres) { %>
+                                <option value="<%= semestre.getIdSemestre() %>">
+                                    <%= semestre.getNom() %>
+                                    (<%= semestre.getDateDebut() %> – <%= semestre.getDateFin() %>)
+                                </option>
+                        <%  }
+                           } %>
+                    </select>
                     <button class="admin-button" type="submit">Générer l'emploi du temps</button>
                 </form>
             </div>
@@ -124,7 +148,7 @@
 
                     <h3 class="schedule-title">
                         Emploi du temps de
-                        <%= echapper(emploi.getClasse().getNom()) %>
+                        <%= emploi.getIdClasse() %>
                     </h3>
 
                     <p class="schedule-count">
@@ -152,14 +176,14 @@
                     List<Seance> seancesJour = new ArrayList<>();
 
                     for (Seance seance : seances) {
-                        if (seance.getCreneau().getJour() == jour) {
+                        if (seance.getJour() == jour) {
                             seancesJour.add(seance);
                         }
                     }
 
                     seancesJour.sort(
                         Comparator.comparing(
-                            s -> s.getCreneau().getHeureDebut()
+                            Seance::getHeureDebut
                         )
                     );
 
@@ -170,23 +194,24 @@
                         <td><%= jour %></td>
 
                         <td>
-                            <%= seance.getCreneau().getHeureDebut() %>
+                            <%= seance.getHeureDebut() %>
                             -
-                            <%= seance.getCreneau().getHeureFin() %>
+                            <%= seance.getHeureFin() %>
                         </td>
 
                         <td>
-                            <%= echapper(seance.getMatiere().getNom()) %>
+                            <%= echapper(seance.getMatiere()) %>
                         </td>
 
                         <td>
                             <%= echapper(
-                                seance.getProfesseur().getNomComplet()
+                                seance.getProfesseurObjet().getPrenom() + " "
+                                + seance.getProfesseurObjet().getNom()
                             ) %>
                         </td>
 
                         <td>
-                            <%= echapper(seance.getSalle().getNom()) %>
+                            <%= echapper(seance.getSalle()) %>
                         </td>
                     </tr>
 

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import mg.generation_edt.model.AffectationEnseignement;
 import mg.generation_edt.dao.IProfDAO;
 import mg.generation_edt.dao.ProfDAOImpl;
 import mg.generation_edt.dao.matiere.IMatiereDAO;
@@ -30,6 +32,12 @@ import mg.generation_edt.dao.professeur.ProfMatiereDAOImpl;
 import mg.generation_edt.dao.semestre.ISemestreDAO;
 import mg.generation_edt.dao.semestre.SemestreDAOImpl;
 import mg.generation_edt.model.Semestre;
+import mg.generation_edt.dao.affectation.IAffectationEnseignementDAO;
+import mg.generation_edt.dao.affectation.AffectationEnseignementDAOImpl;
+import mg.generation_edt.service.GenerationEdtService;
+import mg.generation_edt.model.EmploiDuTemps;
+import mg.generation_edt.model.Classe;
+import mg.generation_edt.model.Creneau;
 
 @WebServlet("/admin/generation-edt")
 public class GenerationEdtServlet extends HttpServlet {
@@ -41,6 +49,8 @@ public class GenerationEdtServlet extends HttpServlet {
         private final ICreneauDAO creneauDAO = new CreneauDAOImpl();
         private final IProfMatiereDAO profMatiereDAO = new ProfMatiereDAOImpl();
         private final ISemestreDAO semestreDAO = new SemestreDAOImpl();
+        private final IAffectationEnseignementDAO affectationDAO = new AffectationEnseignementDAOImpl();
+        private final GenerationEdtService generationService = new GenerationEdtService();
 
         @Override
         protected void doGet(
@@ -74,6 +84,13 @@ public class GenerationEdtServlet extends HttpServlet {
                         List<Creneau> creneaux = creneauDAO.findAll();
                         List<Semestre> semestres = semestreDAO.findAll();
                         List<Map<String, Object>> associationsProfMatiere = profMatiereDAO.listerAssociations();
+                        Map<Integer, List<AffectationEnseignement>> affectationsParClasse = new HashMap<>();
+
+                        for (Classe classe : classes) {
+                                affectationsParClasse.put(
+                                                classe.getIdClasse(),
+                                                affectationDAO.findByClasse(classe.getIdClasse()));
+                        }
 
                         request.setAttribute("nombreProfesseurs", professeurs.size());
                         request.setAttribute("nombreMatieres", matieres.size());
@@ -84,11 +101,34 @@ public class GenerationEdtServlet extends HttpServlet {
                                         "nombreAssociationsProfMatiere",
                                         associationsProfMatiere.size());
                         request.setAttribute("nombreSemestres", semestres.size());
+                        request.setAttribute("semestres", semestres);
 
                         if (demandeGeneration) {
-                                request.setAttribute(
-                                                "message",
-                                                "Données chargées. La génération complète attend le DAO des affectations par classe.");
+                                String anneeScolaire = request.getParameter("anneeScolaire");
+                                Long idSemestre = Long.valueOf(request.getParameter("idSemestre"));
+
+                                Semestre semestreChoisi = null;
+                                for (Semestre semestre : semestres) {
+                                        if (idSemestre.equals(semestre.getIdSemestre())) {
+                                                semestreChoisi = semestre;
+                                                break;
+                                        }
+                                }
+
+                                if (semestreChoisi == null) {
+                                        throw new IllegalArgumentException("Semestre introuvable");
+                                }
+
+                                List<EmploiDuTemps> emploisDuTemps = generationService.genererPourClasses(
+                                                classes,
+                                                affectationsParClasse,
+                                                anneeScolaire,
+                                                semestreChoisi,
+                                                creneaux,
+                                                salles);
+
+                                request.setAttribute("emploisDuTemps", emploisDuTemps);
+                                request.setAttribute("message", "Génération terminée.");
                         } else {
                                 request.setAttribute("message", "Données disponibles chargées depuis la BDD.");
                         }
@@ -98,6 +138,8 @@ public class GenerationEdtServlet extends HttpServlet {
                         request.setAttribute(
                                         "message",
                                         "Impossible de charger les données depuis la BDD.");
+                } catch (IllegalArgumentException | IllegalStateException e) {
+                        request.setAttribute("message", "Génération impossible : " + e.getMessage());
                 }
 
                 request.getRequestDispatcher(

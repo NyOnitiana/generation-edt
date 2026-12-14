@@ -11,6 +11,7 @@ import mg.generation_edt.model.Creneau;
 import mg.generation_edt.model.EmploiDuTemps;
 import mg.generation_edt.model.Salle;
 import mg.generation_edt.model.Seance;
+import mg.generation_edt.model.Semestre;
 
 public class GenerationEdtService {
 
@@ -19,13 +20,13 @@ public class GenerationEdtService {
     public EmploiDuTemps generer(
             Classe classe,
             String anneeScolaire,
-            String semestre,
+            Semestre semestre,
             List<AffectationEnseignement> affectations,
             List<Creneau> creneaux,
             List<Salle> salles) {
 
-        if (classe == null || affectations == null
-                || creneaux == null || salles == null) {
+        if (classe == null || semestre == null || semestre.getIdSemestre() == null
+                || affectations == null || creneaux == null || salles == null) {
             throw new IllegalArgumentException(
                     "Les données de génération sont obligatoires");
         }
@@ -37,7 +38,13 @@ public class GenerationEdtService {
 
         List<Seance> seances = generateurSeances.generer(affectations, classe);
 
-        EmploiDuTemps emploi = new EmploiDuTemps(null, classe, anneeScolaire, semestre);
+        // EmploiDuTemps emploi = new EmploiDuTemps(null, classe, anneeScolaire,
+        // semestre);
+        EmploiDuTemps emploi = new EmploiDuTemps();
+        emploi.setIdClasse(classe.getIdClasse());
+        emploi.setIdSemestre(Math.toIntExact(semestre.getIdSemestre()));
+        emploi.setNomSemestre(semestre.getNom().name().toLowerCase());
+        emploi.setAnneeScolaire(anneeScolaire);
 
         for (int i = 0; i < seances.size(); i++) {
             Seance seance = seances.get(i);
@@ -45,7 +52,7 @@ public class GenerationEdtService {
             Salle salle = choisirSalle(classe, salles, i);
 
             seance.programmer(creneau, salle);
-            emploi.ajouterSeance(seance);
+            emploi.getSeances().add(seance);
         }
 
         return emploi;
@@ -96,7 +103,7 @@ public class GenerationEdtService {
             List<Classe> classes,
             Map<Integer, List<AffectationEnseignement>> affectationsParClasse,
             String anneeScolaire,
-            String semestre,
+            Semestre semestre,
             List<Creneau> creneaux,
             List<Salle> salles) {
 

@@ -21,33 +21,28 @@ public class ClasseDAOImpl implements IClasseDAO {
     private static final String SELECT_BASE = "SELECT c.id_classe, c.nom, c.niveau, " +
             "COUNT(e.id_etudiant) AS effectif " +
             "FROM CLASSE c " +
-            "LEFT JOIN ETUDIANT e ON c.id_classe = e.id_classe";
+            "LEFT JOIN ETUDIANT e ON c.id_classe = e.id_classe ";
 
     // Ajouter une classe
     @Override
 
-    public Integer insert(Classe classe) throws SQLException
-    {
+    public Integer insert(Classe classe) throws SQLException {
         String sql = "INSERT INTO CLASSE (nom, niveau) VALUES (?, ?)";
 
-        try(Connection connection = DBConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS))
-        {
+        try (Connection connection = DBConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             statement.setString(1, classe.getNom());
             statement.setString(2, classe.getNiveau());
 
             int lignes = statement.executeUpdate();
 
-            if (lignes == 0) 
-            {
-                throw new SQLException("Echec ajout de classe");    
+            if (lignes == 0) {
+                throw new SQLException("Echec ajout de classe");
             }
 
-            try (ResultSet result = statement.getGeneratedKeys())
-            {
-                if (result.next()) 
-                {
-                    return result.getInt(1);    
+            try (ResultSet result = statement.getGeneratedKeys()) {
+                if (result.next()) {
+                    return result.getInt(1);
                 }
 
                 throw new SQLException("Aucun id généré");
