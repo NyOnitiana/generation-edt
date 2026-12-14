@@ -15,7 +15,7 @@ public class DBConnectionTest
     public void testConnection() throws SQLException 
     {
 
-        Connection connection = DBConnection.getConnection();
+        Connection connection = TestDBConnection.getConnection();
 
         System.out.println("Connexion ouverte : " + !connection.isClosed());
 

@@ -1,7 +1,7 @@
 package mg.generation_edt.dao.salle;
 
 import mg.generation_edt.model.Salle;
-import mg.generation_edt.util.DBConnection;
+import mg.generation_edt.util.TestDBConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,7 +15,7 @@ public class SalleDAOImplTest {
     @Test
     public void testInsertSalle() throws Exception {
 
-        SalleDAOImpl salleDAO = new SalleDAOImpl();
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
 
         String nomUnique = "Salle_Test_" + System.currentTimeMillis();
 
@@ -46,7 +46,7 @@ public class SalleDAOImplTest {
     @Test
     public void testUpdateSalle() throws Exception {
 
-        SalleDAOImpl salleDAO = new SalleDAOImpl();
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
 
         String nomUnique = "Salle_Update_" + System.currentTimeMillis();
 
@@ -89,7 +89,7 @@ public class SalleDAOImplTest {
     @Test
     public void testDeleteSalle() throws Exception {
 
-        SalleDAOImpl salleDAO = new SalleDAOImpl();
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
 
         String nomUnique = "Salle_Delete_" + System.currentTimeMillis();
 
@@ -117,7 +117,7 @@ public class SalleDAOImplTest {
     @Test
     public void testFindAllSalles() throws Exception {
 
-        SalleDAOImpl salleDAO = new SalleDAOImpl();
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
 
         String nomUnique = "Salle_FindAll_" + System.currentTimeMillis();
 
@@ -159,7 +159,7 @@ public class SalleDAOImplTest {
         @Test
     public void testFindByIdSalle() throws Exception {
 
-        SalleDAOImpl salleDAO = new SalleDAOImpl();
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
 
         String nomUnique = "Salle_FindById_" + System.currentTimeMillis();
 
@@ -191,7 +191,7 @@ public class SalleDAOImplTest {
         @Test
     public void testFindAllDisponibles() throws Exception {
 
-        SalleDAOImpl salleDAO = new SalleDAOImpl();
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
 
         String nomDisponible = "Salle_Dispo_" + System.currentTimeMillis();
         String nomIndisponible = "Salle_Indispo_" + System.currentTimeMillis();

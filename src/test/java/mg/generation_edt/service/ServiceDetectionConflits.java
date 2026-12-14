@@ -15,7 +15,7 @@ import mg.generation_edt.model.ConflitHoraire;
 import mg.generation_edt.model.JourSemaine;
 import mg.generation_edt.model.Seance;
 import mg.generation_edt.model.TypeSemestre;
-import mg.generation_edt.util.DBConnection;
+import mg.generation_edt.util.TestDBConnection;
 
 
 public class ServiceDetectionConflits {
@@ -34,7 +34,7 @@ public class ServiceDetectionConflits {
                 relancer() throws SQLException {
 
                 // La connexion se ferme toute seule à la fin du try.
-                try (Connection connexion = DBConnection.getConnection()) {
+                try (Connection connexion = TestDBConnection.getConnection()) {
 
                         // On met la connexion en lecture seule pour ne pas modifier la base.
                         connexion.setReadOnly(true);

@@ -14,12 +14,24 @@ import mg.generation_edt.util.DBConnection;
 
 public class SalleDAOImpl implements ISalleDAO
 {
+    private final ConnectionProvider connectionProvider;
+
+    // Connexion normale de l'application
+    public SalleDAOImpl() {
+        this(DBConnection::getConnection);
+    }
+
+    // Connexion personnalisée (notamment pour les tests)
+    public SalleDAOImpl(ConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
+    }
+
     @Override
     public Long insert(Salle salle) throws SQLException
     {
         String sql = "INSERT INTO SALLE (nom, capacite, statut) VALUES (?, ?, ?)";
 
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionProvider.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS))
         {
             statement.setString(1, salle.getNom());
@@ -45,7 +57,7 @@ public class SalleDAOImpl implements ISalleDAO
     {
         String sql = "SELECT * FROM SALLE WHERE id_salle = ?";
         
-        try(Connection connection = DBConnection.getConnection();
+        try(Connection connection = connectionProvider.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql))
         {
             statement.setLong(1, id);
@@ -70,7 +82,7 @@ public class SalleDAOImpl implements ISalleDAO
 
         String sql = "SELECT * FROM SALLE ORDER BY id_salle";
 
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionProvider.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) 
         {
@@ -90,7 +102,7 @@ public class SalleDAOImpl implements ISalleDAO
 
         String sql = "UPDATE SALLE SET nom = ?, capacite = ?, statut = ? WHERE id_salle = ?";
 
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionProvider.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) 
         {
 
@@ -109,7 +121,7 @@ public class SalleDAOImpl implements ISalleDAO
 
         String sql = "DELETE FROM SALLE WHERE id_salle = ?";
 
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionProvider.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) 
         {
 
@@ -139,7 +151,7 @@ public class SalleDAOImpl implements ISalleDAO
 
         String sql = "SELECT * FROM SALLE WHERE statut = 'DISPONIBLE' ORDER BY id_salle";
 
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionProvider.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
 
@@ -167,7 +179,7 @@ public class SalleDAOImpl implements ISalleDAO
               AND c_existant.heure_fin > c_demande.heure_debut
             """;
 
-        try (Connection connection = DBConnection.getConnection();
+        try (Connection connection = connectionProvider.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(1, idCreneau);
