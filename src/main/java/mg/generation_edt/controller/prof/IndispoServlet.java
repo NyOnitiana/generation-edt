@@ -33,6 +33,7 @@ public class IndispoServlet extends HttpServlet
             //Definie un professeur par defaut si opt est vide()
             IProfesseur prof = opt.orElse(new ProfeseurImpl("", "", "", "", ""));
             indispo.setProf(prof);
+            
         }
         catch(SQLException sqlexeption)
         {
