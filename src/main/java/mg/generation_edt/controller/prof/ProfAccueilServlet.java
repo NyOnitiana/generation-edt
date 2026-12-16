@@ -11,12 +11,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.generation_edt.dao.ISeanceDAO;
-import mg.generation_edt.dao.SeanceDAOImpl;
 import mg.generation_edt.model.Seance;
+import mg.generation_edt.service.SeanceService;
 
 @WebServlet("/prof")
 public class ProfAccueilServlet extends HttpServlet {
+
+    private final SeanceService seanceService = new SeanceService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -46,9 +47,7 @@ public class ProfAccueilServlet extends HttpServlet {
 
         // Récupérer les séances du professeur connecté
         try {
-            ISeanceDAO seanceDAO = new SeanceDAOImpl();
-
-            List<Seance> seances = seanceDAO.findByProf(identifiant);
+            List<Seance> seances = seanceService.obtenirSeancesProf(identifiant);
 
             request.setAttribute("seances", seances);
 

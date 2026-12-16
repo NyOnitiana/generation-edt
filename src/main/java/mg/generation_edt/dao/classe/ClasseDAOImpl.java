@@ -59,6 +59,7 @@ public class ClasseDAOImpl implements IClasseDAO {
     @Override
     public Optional<Classe> findById(Integer idClasse) throws SQLException {
         String sql = SELECT_BASE +
+                " " +
                 "WHERE c.id_classe = ? " +
                 "GROUP BY c.id_classe, c.nom, c.niveau";
 

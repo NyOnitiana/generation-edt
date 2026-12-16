@@ -1,91 +1,26 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
-        <meta charset="utf-8">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Indisponibilité</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/prof.css">
     </head>
-    <body>
-	<form method="get" action="Test">
-		    <table border="1">
-		        <thead>
-		            <tr>
-		                <th>LUNDI</th>
-		                <th>MARDI</th>
-		                <th>MERCREDI</th>
-		                <th>JEUDI</th>
-		                <th>VENDREDI</th>
-		            </tr>
-		        </thead>
-		        <tbody>
-		            <tr>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="LUNDI MATIN">
-		                        COURS
-		                    </label>
-		                </td>
-		                 <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="MARDI MATIN">
-		                        COURS
-		                    </label>
-		                </td>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="MERCREDI MATIN">
-		                        COURS
-		                    </label>
-		                </td>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="JEUDI MATIN">
-		                        COURS
-		                    </label>
-		                </td>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="VENDREDI MATIN">
-		                        COURS
-		                    </label>
-		                </td>
-		            </tr>
-		            <tr>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="LUNDI SOIRE">
-		                        COURS
-		                    </label>
-		                </td>
-		                 <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="MARDI SOIRE">
-		                        COURS
-		                    </label>
-		                </td>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="MERCREDI SOIRE">
-		                        COURS
-		                    </label>
-		                </td>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="JEUDI SOIRE">
-		                        COURS
-		                    </label>
-		                </td>
-		                <td>
-		                    <label>
-		                        <input type="checkbox" name="creneaux" value="VENDREDI SOIRE">
-		                        COURS
-		                    </label>
-		                </td>
-		            </tr>
-		        </tbody>
-		    </table>
-		
-		    <br>
-		    <button type="submit">Valider</button>
-    </form>
-</body>
+    <body class="prof-form-page">
+        <main class="prof-form-card">
+            <a class="prof-brand" href="${pageContext.request.contextPath}/prof">
+                <img src="${pageContext.request.contextPath}/assets/images/Logo.svg" alt="Logo du site">
+                <span><strong>Générateur</strong><small>Emploi du temps</small></span>
+            </a>
+            <p class="prof-kicker">DISPONIBILITÉS</p>
+            <h1>Signaler une indisponibilité</h1>
+            <form method="post" action="indispo" class="prof-form">
+                <label for="jour">Choisissez une date</label>
+                <input type="date" id="jour" name="jour">
+                <input class="prof-button prof-accept" type="submit" value="Valider">
+            </form>
+            <a class="prof-back-link" href="${pageContext.request.contextPath}/prof">Retour à mes propositions</a>
+        </main>
+    </body>
 </html>

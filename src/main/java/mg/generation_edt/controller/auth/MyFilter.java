@@ -25,21 +25,60 @@ public class MyFilter implements Filter {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         
         //fichier public soit fichiers qui passent auto le filtre
-        boolean publique = path.equals("/UIDauth") 
+        boolean publique = path.equals("")
+                || path.equals("/")
+                || path.equals("/index.jsp")
+                || path.equals("/UIDauth")
                 || path.startsWith("/assets"); 
 
-
+        if(publique)
+        {
+            chain.doFilter(req, res );
+            return;
+        }
         HttpSession session = request.getSession(false);
         
-        boolean validUID = session != null && (session.getAttribute("identifiant") != null || session.getAttribute("pendingIdentifiant") != null);
+        boolean validUID = session != null && session.getAttribute("identifiant") != null;
         
-        if(publique || validUID){
+        //permetre l'access au MDPauth.jsp aux admins ou profs
+        boolean loginaccess = session != null && session.getAttribute("pendingIdentifiant") != null;
+        if(path.equals("/login") && loginaccess)
+        {
+            chain.doFilter(req, res);
+            return ;
+        }
+
+        //verifier si connecte en considerant son role(ADMIN, ETU, PROF)
+        String role = (session == null) ? null : (String) session.getAttribute("role");
+        boolean connecte = session != null && session.getAttribute("identifiant") != null && role != null;
+
+        if(!connecte) {
+            response.sendRedirect(request.getContextPath() + "/UIDauth");
+            return;
+        }
+
+        //limitation des pages accessible  par role
+        boolean autorised = true;
+        if(path.startsWith("/etu"))
+        {
+            autorised = role.equals("ETUDIANT");
+
+        }
+        else if(path.startsWith("/prof"))
+        {
+            autorised = role.equals("PROF");
+        }
+        else if(path.startsWith("/admin"))
+        {
+            autorised = role.equals("ADMIN");
+        }
+
+        if (autorised) {
             chain.doFilter(req, res);
         }
         else{
-            response.sendRedirect(request.getContextPath() + "/UIDauth");
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
         }
-        System.out.println("Requête reçue : " + request.getRequestURI());
 
     }
 }

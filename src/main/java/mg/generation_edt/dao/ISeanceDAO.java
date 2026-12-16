@@ -9,5 +9,14 @@ public interface ISeanceDAO {
 
     // Récupérer les séances d'un professeur
     List<Seance> findByProf(String idProf) throws SQLException;
-    boolean updateStatutProf(int idSeance, String idProf, String statut) throws SQLException;
+
+    // Modifier le statut d'une séance
+    boolean updateStatutProf(
+            int idSeance, String idProf, String statut
+    ) throws SQLException;
+
+    // Refuser une séance et créer automatiquement son remplacement
+    boolean refuserEtCreerRemplacement(
+            int idSeance, String idProf
+    ) throws SQLException;
 }

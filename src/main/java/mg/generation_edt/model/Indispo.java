@@ -1,6 +1,6 @@
 package mg.generation_edt.model;
 
-public class Indispo 
+public class Indispo
 {
     private IProfesseur Prof;
     private JourSemaine Jour;
