@@ -2,10 +2,6 @@ package mg.generation_edt.dao.salle;
 
 import mg.generation_edt.model.Salle;
 import mg.generation_edt.util.TestDBConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
@@ -137,7 +133,7 @@ public class SalleDAOImplTest {
             assertFalse(salles.isEmpty());
 
             // Vérifier que notre salle est présente
-                        boolean trouvee = false;
+            boolean trouvee = false;
 
             for (Salle s : salles) {
                 if (s.getId().equals(id)) {
@@ -156,7 +152,7 @@ public class SalleDAOImplTest {
         }
     }
 
-        @Test
+    @Test
     public void testFindByIdSalle() throws Exception {
 
         SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
@@ -188,7 +184,7 @@ public class SalleDAOImplTest {
         }
     }
 
-        @Test
+    @Test
     public void testFindAllDisponibles() throws Exception {
 
         SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
@@ -233,25 +229,30 @@ public class SalleDAOImplTest {
         }
     }
 
-        private Long insertAndGetId(Connection connection, String sql, Object... values)
-              throws Exception {
+    @Test
+    public void testSalleIndisponiblePourMemeCreneau() throws Exception {
 
-        try (PreparedStatement statement = connection.prepareStatement(
-                sql, Statement.RETURN_GENERATED_KEYS)) {
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
 
-            for (int i = 0; i < values.length; i++) {
-                statement.setObject(i + 1, values[i]);
-            }
+        boolean disponible = salleDAO.estDisponiblePourCreneau(22L, 1L);
 
-            statement.executeUpdate();
+        assertFalse(
+            "La salle doit être indisponible pour un créneau déjà occupé",
+            disponible
+        );
+    }
 
-            try (ResultSet resultSet = statement.getGeneratedKeys()) {
-                if (resultSet.next()) {
-                    return resultSet.getLong(1);
-                }
-                throw new Exception("Impossible de récupérer l'identifiant");
-            }
-        }
+    @Test
+    public void testSalleIndisponiblePourCreneauChevauchant() throws Exception {
+
+        SalleDAOImpl salleDAO = new SalleDAOImpl(TestDBConnection::getConnection);
+
+        boolean disponible = salleDAO.estDisponiblePourCreneau(22L, 2L);
+
+        assertFalse(
+            "La salle doit être indisponible lorsque les horaires se chevauchent",
+            disponible
+        );
     }
 }
 
