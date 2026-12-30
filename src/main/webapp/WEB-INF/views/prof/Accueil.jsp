@@ -6,8 +6,7 @@
     String ctx = request.getContextPath();
     String identifiant = (String) session.getAttribute("identifiant");
 
-    String initiale = identifiant == null || identifiant.isBlank()
-            ? "P"
+    String initiale = identifiant == null || identifiant.isBlank() ? "P"
             : identifiant.substring(0, 1).toUpperCase();
 
     List<Seance> seances =
@@ -206,7 +205,20 @@
 
                                     <% } else { %>
 
-                                        Aucune action disponible
+                                        <form method="post" action="<%= ctx %>/prof/modifier-seance">
+
+                                                <input type="hidden"
+                                                       name="idSeance"
+                                                       value="<%= seance.getIdSeance() %>">
+
+                                                <input type="hidden"
+                                                       name="action"
+                                                       value="modifier">
+
+                                                <button type="submit">
+                                                    Modifier
+                                                </button>
+                                        </form>
 
                                     <% } %>
                                 </td>
