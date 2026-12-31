@@ -85,6 +85,15 @@ public class Seance {
         return classeObjet;
     }
 
+    // setter pour donner la classe quand on charge depuis la base
+    public void setClasseObjet(Classe classeObjet) {
+        this.classeObjet = classeObjet;
+
+        if (classeObjet != null) {
+            this.classe = classeObjet.getNom() + " " + classeObjet.getNiveau();
+        }
+    }
+
     public IMatiere getMatiereObjet() {
         return matiereObjet;
     }
