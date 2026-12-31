@@ -1,7 +1,9 @@
 package mg.generation_edt.model;
 
 import java.sql.SQLException;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import mg.generation_edt.dao.ISeanceDAO;
 import mg.generation_edt.dao.SeanceDAOImpl;
@@ -20,16 +22,30 @@ public class Indispo
     //Declaration des indisponibilitées du prof
     public boolean declare() throws SQLException
     {
-        boolean reponse;
+        if (Prof == null || Seances == null || Seances.isEmpty())
+        {
+            return false;
+        }
+
         ISeanceDAO profSeanceDAO = new SeanceDAOImpl();
         List<Seance> profSeance = profSeanceDAO.findByProf(Prof.getId());
+        Set<Integer> idsProf = new HashSet<>();
+        for (Seance seance : profSeance)
+        {
+            idsProf.add(seance.getIdSeance());
+        }
 
-
-        reponse = false;
-
-
-
-        return reponse;
+        Set<Integer> idsDemandes = new HashSet<>();
+        for (Seance seance : Seances)
+        {
+            if (seance == null
+                    || !idsProf.contains(seance.getIdSeance())
+                    || !idsDemandes.add(seance.getIdSeance()))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     public void setProf(IProfesseur prof)
