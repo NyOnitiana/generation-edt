@@ -34,7 +34,6 @@ import mg.generation_edt.dao.semestre.SemestreDAOImpl;
 import mg.generation_edt.model.Semestre;
 import mg.generation_edt.dao.affectation.IAffectationEnseignementDAO;
 import mg.generation_edt.dao.affectation.AffectationEnseignementDAOImpl;
-import mg.generation_edt.service.GenerationEdtService;
 import mg.generation_edt.model.EmploiDuTemps;
 import mg.generation_edt.model.Classe;
 import mg.generation_edt.model.Creneau;
@@ -50,7 +49,6 @@ public class GenerationEdtServlet extends HttpServlet {
         private final IProfMatiereDAO profMatiereDAO = new ProfMatiereDAOImpl();
         private final ISemestreDAO semestreDAO = new SemestreDAOImpl();
         private final IAffectationEnseignementDAO affectationDAO = new AffectationEnseignementDAOImpl();
-        private final GenerationEdtService generationService = new GenerationEdtService();
 
         @Override
         protected void doGet(
@@ -104,31 +102,7 @@ public class GenerationEdtServlet extends HttpServlet {
                         request.setAttribute("semestres", semestres);
 
                         if (demandeGeneration) {
-                                String anneeScolaire = request.getParameter("anneeScolaire");
-                                Long idSemestre = Long.valueOf(request.getParameter("idSemestre"));
-
-                                Semestre semestreChoisi = null;
-                                for (Semestre semestre : semestres) {
-                                        if (idSemestre.equals(semestre.getIdSemestre())) {
-                                                semestreChoisi = semestre;
-                                                break;
-                                        }
-                                }
-
-                                if (semestreChoisi == null) {
-                                        throw new IllegalArgumentException("Semestre introuvable");
-                                }
-
-                                List<EmploiDuTemps> emploisDuTemps = generationService.genererPourClasses(
-                                                classes,
-                                                affectationsParClasse,
-                                                anneeScolaire,
-                                                semestreChoisi,
-                                                creneaux,
-                                                salles);
-
-                                request.setAttribute("emploisDuTemps", emploisDuTemps);
-                                request.setAttribute("message", "Génération terminée.");
+                                request.setAttribute("message", "Generation non branchée.");
                         } else {
                                 request.setAttribute("message", "Données disponibles chargées depuis la BDD.");
                         }
