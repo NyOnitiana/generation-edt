@@ -21,7 +21,7 @@ public class ClasseDAOImpl implements IClasseDAO {
     private static final String SELECT_BASE = "SELECT c.id_classe, c.nom, c.niveau, " +
             "COUNT(e.id_etudiant) AS effectif " +
             "FROM CLASSE c " +
-            "LEFT JOIN ETUDIANT e ON c.id_classe = e.id_classe";
+            "LEFT JOIN ETUDIANT e ON c.id_classe = e.id_classe ";
 
     // Ajouter une classe
     @Override
